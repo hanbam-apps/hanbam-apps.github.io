@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>카톡 분쟁의 책임전가·회피 패턴 6가지와 팩트 중심 답장법 · 생활 도구 두 가지</title>
+<meta name="description" content="카톡·문자 분쟁에서 자주 나오는 책임전가와 회피 문장 6가지, 그 문장이 실제로 하는 일, 그리고 시간·금액·요청을 담아 사실만 남기는 답장 작성법을 예시와 함께 정리했습니다.">
+<style>
+  :root{
+    --bg:#f3f5f8; --surface:#fff; --surface-sub:#f8fafc; --ink:#0f172a; --muted:#5b6b80;
+    --line:#e2e8f0; --accent:#1d4ed8; --accent-soft:#eff6ff;
+    --bad:#be123c; --bad-soft:#fff1f2; --good:#1d4ed8; --good-soft:#eff6ff;
+    --warn:#b45309; --warn-soft:#fffbeb;
+    --shadow:0 2px 10px rgba(15,23,42,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0b1120; --surface:#111827; --surface-sub:#1a2334; --ink:#f1f5f9; --muted:#94a3b8;
+      --line:#1e293b; --accent:#93b4fd; --accent-soft:#16233a;
+      --bad:#fb7185; --bad-soft:#2a1620; --good:#93b4fd; --good-soft:#16233a;
+      --warn:#fbbf24; --warn-soft:#251d0d;
+      --shadow:0 2px 10px rgba(0,0,0,.4); }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    line-height:1.75;font-size:1rem;-webkit-text-size-adjust:100%}
+  main{max-width:720px;margin:0 auto;padding:26px 18px 56px}
+  .crumb{font-size:.83rem;color:var(--muted);margin-bottom:18px}
+  .crumb a{color:inherit;text-decoration:none}
+  .crumb a:hover{text-decoration:underline}
+  .kicker{display:inline-block;font-size:.76rem;font-weight:700;color:var(--accent);
+    background:var(--accent-soft);padding:4px 11px;border-radius:999px;margin-bottom:10px}
+  h1{font-size:1.5rem;line-height:1.36;letter-spacing:-.02em;margin:0 0 10px}
+  .lede{color:var(--muted);font-size:.95rem;margin:0 0 8px}
+  .meta{color:var(--muted);font-size:.79rem;margin:0}
+  h2{font-size:1.14rem;margin:34px 0 10px;letter-spacing:-.01em}
+  h3{font-size:1rem;margin:22px 0 6px}
+  p{margin:10px 0}
+  ul,ol{padding-left:1.25em;margin:10px 0}
+  li{margin:5px 0}
+  strong{font-weight:700}
+  .toc{background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:14px 18px;margin:22px 0 6px;box-shadow:var(--shadow)}
+  .toc .toc-title{margin:0 0 6px;font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:.04em}
+  .toc ol{margin:0;padding-left:1.2em;font-size:.9rem}
+  .toc a{color:var(--ink);text-decoration:none}
+  .toc a:hover{text-decoration:underline}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.87rem}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--surface-sub);font-weight:600}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0}
+  .box.tip{border-left:4px solid var(--accent)}
+  .box.warn{border-left:4px solid var(--warn);background:var(--warn-soft)}
+  .box p:first-child{margin-top:0}
+  .box p:last-child{margin-bottom:0}
+  .chat{background:var(--surface-sub);border:1px solid var(--line);border-radius:12px;padding:11px 14px;margin:10px 0;font-size:.9rem}
+  .chat .who{display:block;font-size:.78rem;font-weight:700;color:var(--muted);margin-bottom:3px}
+  .chat.bad{border-left:4px solid var(--bad)}
+  .chat.good{border-left:4px solid var(--good)}
+  .pair{display:grid;gap:10px;margin:12px 0}
+  @media(min-width:660px){ .pair{grid-template-columns:1fr 1fr} }
+  .pair .chat{margin:0}
+  .links{display:grid;gap:10px;margin:18px 0 4px}
+  .links a{display:block;text-decoration:none;color:inherit;background:var(--surface);
+    border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .links a strong{display:block;font-size:.94rem;margin-bottom:2px}
+  .links a span{color:var(--muted);font-size:.82rem}
+  .cta{display:inline-block;margin:8px 0 2px;padding:11px 18px;border-radius:12px;
+    background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:.9rem}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.82rem;line-height:1.8}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <nav class="crumb"><a href="../">홈</a> › <a href="./">가이드</a> › 카톡 분쟁 대응</nav>
+
+  <header>
+    <span class="kicker">톡블랙박스 가이드 ①</span>
+    <h1>카톡 분쟁에서 자주 나오는 책임전가·회피 패턴 6가지와 팩트 중심 답장법</h1>
+    <p class="lede">대화가 길어질수록 남는 건 감정이고, 정작 쟁점은 사라집니다. 상대가 쓰는 문장의 '역할'을 알아채면 대화를 사실로 되돌리기 쉬워집니다.</p>
+    <p class="meta">2026년 12월 9일 · 읽는 데 약 7분 · 참고용 안내이며 법률 자문이 아닙니다</p>
+  </header>
+
+  <nav class="toc">
+    <p class="toc-title">목차</p>
+    <ol>
+      <li><a href="#why">분쟁이 꼬이는 진짜 이유</a></li>
+      <li><a href="#patterns">책임전가·회피 패턴 6가지</a></li>
+      <li><a href="#signals">패턴을 알아채는 신호 3가지</a></li>
+      <li><a href="#reply">팩트 중심 답장의 4요소</a></li>
+      <li><a href="#cases">상황별 답장 예시 (직장·중고거래·수리)</a></li>
+      <li><a href="#timing">답장 길이와 타이밍</a></li>
+      <li><a href="#avoid">답장에서 피해야 할 표현 5가지</a></li>
+      <li><a href="#summary">정리</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="why">1. 분쟁이 꼬이는 진짜 이유</h2>
+  <p>카톡이나 문자로 하는 분쟁은 대개 <strong>사실 하나</strong>에서 시작합니다. "금요일까지 준다고 했는데 안 왔다", "입금했는데 물건이 다르게 왔다", "보기로 한 시간에 연락 없이 취소됐다"처럼 한 문장으로 정리되는 사건입니다. 그런데 대화가 서너 번 오가면 쟁점이 바뀝니다. 언제까지 주기로 했는지, 누가 먼저 그렇게 말했는지, 누가 더 예민한 사람인지로 옮겨갑니다.</p>
+  <p>이때 대화를 이끄는 사람은 대개 <strong>구체적인 사실을 말하는 쪽이 아니라, 화제를 옮기는 쪽</strong>입니다. 상대가 "그걸 꼭 지금 따져야 하나"라고 물으면 나는 방어부터 하게 되고, 방어하는 동안 원래 요구했던 것(언제까지, 얼마를, 어떻게)은 사라집니다.</p>
+  <p>그래서 필요한 것은 상대를 이기는 문장이 아니라 <strong>쟁점을 한 줄로 되돌리는 문장</strong>입니다. 그 전에, 상대가 자주 쓰는 문장이 실제로 무슨 일을 하는지부터 보겠습니다.</p>
+
+  <h2 id="patterns">2. 책임전가·회피 패턴 6가지</h2>
+  <p>아래 여섯 가지는 실제 대화에서 반복적으로 나타나는 형태입니다. 중요한 건 문장 자체가 나쁘다는 게 아니라, <strong>그 문장이 사실 관계를 흐리는 방향으로 쓰인다</strong>는 점입니다.</p>
+
+  <div class="scroll">
+    <table>
+      <tr><th>패턴</th><th>대표 문장</th><th>실제로 하는 일</th></tr>
+      <tr>
+        <td>① 보편화</td>
+        <td>"원래 다 그런 거예요", "이 바닥이 다 유동적이에요"</td>
+        <td>합의한 기준을 '세상 이치'로 덮어, 내 요구를 예외적인 것으로 만듭니다.</td>
+      </tr>
+      <tr>
+        <td>② 쟁점 축소</td>
+        <td>"그걸 그렇게까지 따져야 해?", "별거 아니잖아"</td>
+        <td>문제의 크기를 줄여 내가 과민한 사람처럼 보이게 합니다.</td>
+      </tr>
+      <tr>
+        <td>③ 화제 전환</td>
+        <td>"너도 지난번엔 그랬잖아"</td>
+        <td>지금 사안 대신 다른 사안으로 논쟁을 옮깁니다.</td>
+      </tr>
+      <tr>
+        <td>④ 대화 종결 선언</td>
+        <td>"알아서 할게요", "그만 말하자", "됐어"</td>
+        <td>정리 없이 대화를 닫아, 미해결 상태로 남깁니다.</td>
+      </tr>
+      <tr>
+        <td>⑤ 압박·위협</td>
+        <td>"신고할게요", "법대로 하죠"</td>
+        <td>기준 대신 두려움으로 협상 조건을 바꾸려 합니다.</td>
+      </tr>
+      <tr>
+        <td>⑥ 무응답</td>
+        <td>"바빠서 못 봤는데요", 읽고 며칠 뒤 답</td>
+        <td>시간을 끌어 상대의 요구를 흐리고, 내 쪽 기록만 남깁니다.</td>
+      </tr>
+    </table>
+  </div>
+
+  <h3>① 보편화 — "원래 다 그런 거예요"</h3>
+  <p>가장 흔하고 가장 효과적인 회피입니다. 구체적인 약속 대신 <strong>업계 관행·일반론</strong>을 꺼내면, "언제까지 주기로 했다"는 합의가 "그런 경우도 있다"는 이야기로 바뀝니다. 대응은 간단합니다. 일반론에는 일반론으로 맞서지 않고, <strong>합의된 시점과 조건만 다시 적습니다</strong>. "관행이 어떻든 저희가 정한 건 12월 5일 금요일까지였습니다. 그 날짜 기준으로 지금 상태만 알려주세요."</p>
+
+  <h3>② 쟁점 축소 — "그걸 그렇게까지 따져야 해?"</h3>
+  <p>이 문장은 <strong>내 감정의 크기</strong>를 문제 삼습니다. 실제로 다투는 것은 금액이나 일정인데, 대화는 "내가 예민한가"로 옮겨갑니다. 여기서 감정을 설명하기 시작하면 그 논쟁에 끌려갑니다. "예민한 게 아니라 3만 원이 실제로 차이가 나서 여쭙는 겁니다"처럼 <strong>금액·시간으로 되돌리는</strong> 편이 낫습니다.</p>
+
+  <h3>③ 화제 전환 — "너도 지난번엔 그랬잖아"</h3>
+  <p>지난 일을 꺼내는 순간 대화에는 쟁점이 두 개가 되고, 두 개를 동시에 정리하는 대화는 거의 끝나지 않습니다. 지난 일이 정말 문제였다면 따로 다루되, 지금 대화에서는 <strong>"그 건은 따로 이야기하고, 지금은 이 건만 정리하죠"</strong>라고 선을 긋습니다.</p>
+
+  <h3>④ 대화 종결 선언 — "알아서 할게요", "그만 말하자"</h3>
+  <p>이 말이 나오면 대화는 끝난 것처럼 보이지만 실제로는 아무것도 정해지지 않았습니다. 나중에 "그때 알아서 하라고 했잖아"로 해석이 갈립니다. 종결 선언이 나오면 <strong>정리 한 줄을 남기고 대화를 닫는 것</strong>이 안전합니다. "지금은 정리하지 않고 끝내는 걸로 이해했습니다. 합의된 내용(금액·일정)은 그대로 두고, 다음 연락 때 이어가겠습니다."</p>
+
+  <h3>⑤ 압박·위협 — "신고할게요", "법대로 하죠"</h3>
+  <p>실제로 신고할 사람도 이 말을 먼저 꺼내는 경우가 많습니다. 이때 같이 흥분하면 대화는 협상이 아니라 <strong>위협 대 위협</strong>이 됩니다. 반응은 담백하게: "그 부분은 각자 판단하실 일이고, 저는 사실관계와 합의 내용을 정리해 두겠습니다." 감정적으로 맞받는 순간 본인도 위협적인 표현을 남기게 되고, 그 기록은 나중에 내 쪽 자료가 됩니다.</p>
+
+  <h3>⑥ 무응답 — 늦은 답, 흐린 답</h3>
+  <p>답이 없다는 것도 하나의 답입니다. 이때 연속으로 재촉하면 대화가 감정적으로 흐르고, 상대는 "재촉당했다"는 프레임을 얻습니다. 대신 <strong>한 번에 한 번씩, 날짜를 붙여</strong> 남기고 간격을 둡니다. "12월 5일까지 회신 부탁드린 건에 대해 아직 답을 못 받았습니다. 12월 10일까지 회신이 없으면 기존 조건대로 정리하겠습니다." 이렇게 남긴 문자는 나중에 <strong>통지의 기록</strong>으로 쓰입니다.</p>
+
+  <h2 id="signals">3. 패턴을 알아채는 신호 3가지</h2>
+  <p>문장을 하나하나 외울 필요는 없습니다. 다음 세 가지가 보이면 대화가 흐려지고 있다는 신호입니다.</p>
+  <ul>
+    <li><strong>주어가 사라진다.</strong> "처리가 안 됐어요", "전달이 안 됐네요"처럼 누가 했는지가 빠지면 책임도 같이 사라집니다. 누가 무엇을 했는지로 되돌립니다.</li>
+    <li><strong>기준이 '원래·보통·요즘'으로 바뀐다.</strong> 우리가 합의한 숫자·날짜 대신 일반적인 이야기가 나오면 쟁점이 이동한 것입니다.</li>
+    <li><strong>요청이 두 개 이상이 된다.</strong> 한 번에 사과, 보상, 재발 방지, 태도 개선까지 요구하면 상대는 가장 하기 싫은 것만 골라 답합니다. 요청은 하나로 좁힙니다.</li>
+  </ul>
+
+  <h2 id="reply">4. 팩트 중심 답장의 4요소</h2>
+  <p>사실만 남기는 답장은 길게 쓸 필요가 없습니다. 아래 네 가지가 들어가면 대개 세 문장 안에서 끝납니다.</p>
+  <ol>
+    <li><strong>사실</strong> — 언제, 무엇을, 누가 (합의한 내용과 실제로 일어난 일)</li>
+    <li><strong>기준</strong> — 무엇을 기준으로 판단하는지 (계약서, 게시글, 이전 대화의 날짜)</li>
+    <li><strong>요청</strong> — 상대가 해야 할 일 <strong>하나</strong></li>
+    <li><strong>기한</strong> — 언제까지, 그리고 그 뒤 어떻게 할지</li>
+  </ol>
+
+  <div class="pair">
+    <div class="chat bad">
+      <span class="who">보내고 싶은 말 (감정)</span>
+      "지난번에도 그랬는데 이번에도 또 이러시네요. 도대체 언제까지 이렇게 하실 건가요? 저는 진짜 어이가 없습니다."
+    </div>
+    <div class="chat good">
+      <span class="who">사실 중심 (같은 요구, 기록이 남는 형태)</span>
+      "11월 28일 대화에서 12월 5일까지 수정본을 받기로 했습니다. 아직 받지 못해 12월 10일까지 가능 여부만 회신 부탁드립니다. 회신이 없으면 일정이 밀린 것으로 정리하고 다음 단계로 진행하겠습니다."
+    </div>
+  </div>
+
+  <p>두 번째 문장은 감정이 없어서 약해 보이지만, 실제로는 <strong>날짜·행위·요청·기한이 모두 남아</strong> 나중에 그대로 근거가 됩니다. 반대로 첫 문장은 감정만 남아, 상대가 "먼저 화를 냈다"고 말할 여지를 줍니다.</p>
+
+  <div class="box tip">
+    <p><strong>한 줄 요령:</strong> 답장을 보내기 전에 "이 문장에서 상대가 반박할 수 있는 건 무엇인가"를 한 번 확인하세요. 반박할 게 '감정'뿐이라면 문장은 잘 정리된 것입니다.</p>
+  </div>
+
+  <h2 id="cases">5. 상황별 답장 예시</h2>
+
+  <h3>직장·거래처 — 일정이 계속 밀릴 때</h3>
+  <div class="chat bad"><span class="who">상대</span>"바빠서 아직 못 봤는데 그걸 꼭 지금 재촉해야 하나요? 원래 이쪽 일은 다 유동적이에요."</div>
+  <div class="chat good"><span class="who">답장</span>"일정이 유동적일 수 있는 점은 이해합니다. 다만 저희 쪽 후속 작업이 12월 8일부터 잡혀 있어, 오늘 안에 완료 예정일 하나만 확정해 주시면 그에 맞춰 진행하겠습니다. 확정이 어려우면 기존 일정대로 진행하기 어렵다는 점 미리 말씀드립니다."</div>
+
+  <h3>중고거래 — 사후 가격 인하 요구</h3>
+  <div class="chat bad"><span class="who">상대</span>"생각해보니 기스 있을 것 같아서 3만원만 깎아주세요. 안 되면 환불해주시고요."</div>
+  <div class="chat good"><span class="who">답장</span>"거래 글에 상태와 '단순 변심 환불 불가'를 미리 적었고, 그 조건으로 거래가 성사됐습니다. 파손이나 설명과 다른 하자가 있다면 사진으로 확인해 드리고, 그 경우에는 환불로 처리하겠습니다. 그 외 사유로는 가격 조정이 어렵습니다."</div>
+
+  <h3>수리·용역 — 원상복구 책임 공방</h3>
+  <div class="chat bad"><span class="who">상대</span>"저희가 한 게 아닌데 왜 저희한테 그러세요? 원래 그 자리에 그렇게 시공하는 겁니다."</div>
+  <div class="chat good"><span class="who">답장</span>"12월 3일 작업 전 사진과 작업 후 사진을 비교하면 해당 부분만 마감이 들떠 있습니다. 시공 방식이 원래 그렇다는 설명과 별개로, 이 부분만 다시 마감해 주시길 요청드립니다. 이번 주 금요일까지 일정을 알려주세요."</div>
+
+  <h2 id="timing">6. 답장 길이와 타이밍</h2>
+  <ul>
+    <li><strong>한 번에 한 쟁점.</strong> 답장이 길어지면 상대는 그중 가장 답하기 쉬운 것만 골라 답합니다. 쟁점이 세 개라면 1번만 먼저 정리합니다.</li>
+    <li><strong>감정이 올라온 직후에는 바로 보내지 않습니다.</strong> 30분에서 한 시간 정도 두고 쓰면 문장에서 감정어가 대개 빠집니다.</li>
+    <li><strong>통화로 유도하는 요청은 기록이 남지 않습니다.</strong> "전화로 하자"는 제안에는 "정리해서 문자로 먼저 보내고, 통화는 그 뒤에"라고 답하는 편이 안전합니다.</li>
+    <li><strong>야간·새벽 답장은 피합니다.</strong> 감정적인 표현이 나오기 쉽고, 상대에게도 압박으로 읽힙니다.</li>
+    <li><strong>마지막 문장은 '다음에 할 일'로 끝냅니다.</strong> "그럼 12월 10일까지 회신 부탁드립니다"처럼 대화가 다음 단계로 넘어가게 만듭니다.</li>
+  </ul>
+
+  <h2 id="avoid">7. 답장에서 피해야 할 표현 5가지</h2>
+  <div class="scroll">
+    <table>
+      <tr><th>피할 표현</th><th>이유</th><th>대신</th></tr>
+      <tr><td>"사기꾼", "양심이 있냐"</td><td>인신공격이 되어 쟁점이 바뀌고, 명예훼손 문제가 될 수 있습니다.</td><td>"약속과 다른 부분이 있어 확인 부탁드립니다"</td></tr>
+      <tr><td>"가만 안 둔다", "각오하세요"</td><td>협박으로 읽혀 내 쪽이 불리해질 수 있습니다.</td><td>"법적 절차를 검토하겠습니다"</td></tr>
+      <tr><td>"너는 늘 그래"</td><td>사실이 아니라 평가라서 반박만 부릅니다.</td><td>"이번 건은 12월 5일 약속이 지켜지지 않은 건입니다"</td></tr>
+      <tr><td>"다음부터는 제대로 하세요"</td><td>이번 건에 대한 결론이 없습니다.</td><td>"이번 건은 ○○까지, 다음 계약은 일정표를 먼저 주세요"</td></tr>
+      <tr><td>단체방·SNS 공개 저격</td><td>제3자에게 알려지면 명예훼손 등 새 문제가 생깁니다.</td><td>1:1 대화로, 필요하면 내용증명</td></tr>
+    </table>
+  </div>
+
+  <h2 id="summary">8. 정리</h2>
+  <p>책임전가와 회피는 대개 <strong>구체성을 없애는 방식</strong>으로 작동합니다. 날짜를 "요즘"으로, 금액을 "그 정도"로, 요청을 "알아서"로 바꿉니다. 그러니 대응도 같습니다. 날짜와 금액과 요청을 다시 숫자로 붙이면 대화는 금방 제자리로 돌아옵니다.</p>
+  <p>문장을 고치는 일이 번거롭다면, 대화를 붙여넣어 어떤 문장이 문제인지 표시해 주는 도구를 함께 쓰셔도 됩니다. 다만 도구는 판단을 대신하지 않습니다. 최종 판단과 법적 대응은 사실관계를 확인한 전문가와 상의하시기 바랍니다.</p>
+
+  <a class="cta" href="../talk-blackbox/">톡블랙박스에서 대화 붙여넣어 확인하기 →</a>
+
+  <div class="links">
+    <a href="talk-evidence-record.html"><strong>다음 글 · 메신저 대화 증거, 어떻게 남기고 정리할까</strong><span>대화 내보내기, 캡처, 보관과 전달까지 — 기록 체크리스트와 FAQ</span></a>
+    <a href="rent-true-cost.html"><strong>전월세 계약 전 진짜 월 주거비 계산</strong><span>관리비·대출이자·보증료까지 넣은 실질 지출과 보증금 안전 체크리스트</span></a>
+  </div>
+
+  <footer>
+    <p><a href="../">홈</a> · <a href="./">가이드 전체</a> · <a href="../talk-blackbox/">톡블랙박스</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+    <p>이 글은 일반적인 대화 정리 방법을 소개하는 참고 자료이며 법률 자문이 아닙니다. 개별 사안의 판단은 사실관계와 증거에 따라 달라지므로, 분쟁의 최종 판단은 변호사 등 전문가 상담을 권합니다. © 2026</p>
+  </footer>
+</main>
+</body>
+</html>

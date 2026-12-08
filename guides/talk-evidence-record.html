@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>메신저 대화 증거, 어떻게 남기고 정리할까 — 기록·보관 체크리스트와 FAQ · 생활 도구 두 가지</title>
+<meta name="description" content="카톡·문자 대화를 분쟁 자료로 남길 때 필요한 원본성·연속성·상대 특정·시점, 대화 내보내기와 캡처의 차이, 보관 방법, 타임라인 정리 예시, 자주 묻는 질문 6가지를 정리했습니다.">
+<style>
+  :root{
+    --bg:#f3f5f8; --surface:#fff; --surface-sub:#f8fafc; --ink:#0f172a; --muted:#5b6b80;
+    --line:#e2e8f0; --accent:#1d4ed8; --accent-soft:#eff6ff;
+    --bad:#be123c; --bad-soft:#fff1f2; --good:#1d4ed8; --good-soft:#eff6ff;
+    --warn:#b45309; --warn-soft:#fffbeb;
+    --shadow:0 2px 10px rgba(15,23,42,.06);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0b1120; --surface:#111827; --surface-sub:#1a2334; --ink:#f1f5f9; --muted:#94a3b8;
+      --line:#1e293b; --accent:#93b4fd; --accent-soft:#16233a;
+      --bad:#fb7185; --bad-soft:#2a1620; --good:#93b4fd; --good-soft:#16233a;
+      --warn:#fbbf24; --warn-soft:#251d0d;
+      --shadow:0 2px 10px rgba(0,0,0,.4); }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    line-height:1.75;font-size:1rem;-webkit-text-size-adjust:100%}
+  main{max-width:720px;margin:0 auto;padding:26px 18px 56px}
+  .crumb{font-size:.83rem;color:var(--muted);margin-bottom:18px}
+  .crumb a{color:inherit;text-decoration:none}
+  .crumb a:hover{text-decoration:underline}
+  .kicker{display:inline-block;font-size:.76rem;font-weight:700;color:var(--accent);
+    background:var(--accent-soft);padding:4px 11px;border-radius:999px;margin-bottom:10px}
+  h1{font-size:1.5rem;line-height:1.36;letter-spacing:-.02em;margin:0 0 10px}
+  .lede{color:var(--muted);font-size:.95rem;margin:0 0 8px}
+  .meta{color:var(--muted);font-size:.79rem;margin:0}
+  h2{font-size:1.14rem;margin:34px 0 10px;letter-spacing:-.01em}
+  h3{font-size:1rem;margin:22px 0 6px}
+  p{margin:10px 0}
+  ul,ol{padding-left:1.25em;margin:10px 0}
+  li{margin:5px 0}
+  .toc{background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:14px 18px;margin:22px 0 6px;box-shadow:var(--shadow)}
+  .toc .toc-title{margin:0 0 6px;font-size:.78rem;font-weight:700;color:var(--muted);letter-spacing:.04em}
+  .toc ol{margin:0;padding-left:1.2em;font-size:.9rem}
+  .toc a{color:var(--ink);text-decoration:none}
+  .toc a:hover{text-decoration:underline}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.87rem}
+  th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+  th{background:var(--surface-sub);font-weight:600}
+  .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:16px 0}
+  .box.tip{border-left:4px solid var(--accent)}
+  .box.warn{border-left:4px solid var(--warn);background:var(--warn-soft)}
+  .box p:first-child{margin-top:0}
+  .box p:last-child{margin-bottom:0}
+  .check{list-style:none;padding-left:0}
+  .check li{padding-left:1.6em;position:relative}
+  .check li::before{content:"□";position:absolute;left:0;color:var(--muted)}
+  .faq{border-top:1px solid var(--line);padding-top:4px;margin-top:22px}
+  .faq .q{font-weight:700;margin:18px 0 4px;font-size:.95rem}
+  .faq .a{margin:0;color:var(--ink);font-size:.93rem}
+  .links{display:grid;gap:10px;margin:18px 0 4px}
+  .links a{display:block;text-decoration:none;color:inherit;background:var(--surface);
+    border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+  .links a strong{display:block;font-size:.94rem;margin-bottom:2px}
+  .links a span{color:var(--muted);font-size:.82rem}
+  .cta{display:inline-block;margin:8px 0 2px;padding:11px 18px;border-radius:12px;
+    background:var(--accent);color:#fff;text-decoration:none;font-weight:700;font-size:.9rem}
+  footer{margin-top:40px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.82rem;line-height:1.8}
+  footer a{color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <nav class="crumb"><a href="../">홈</a> › <a href="./">가이드</a> › 대화 증거 정리</nav>
+
+  <header>
+    <span class="kicker">톡블랙박스 가이드 ②</span>
+    <h1>메신저 대화 증거, 어떻게 남기고 정리할까</h1>
+    <p class="lede">분쟁이 생기고 나서 대화를 모으면 늦습니다. 무엇이 남아야 '자료'가 되는지, 어떻게 보관하고 정리하는지 정리했습니다.</p>
+    <p class="meta">2026년 12월 9일 · 읽는 데 약 8분 · 참고용 안내이며 법률 자문이 아닙니다</p>
+  </header>
+
+  <nav class="toc">
+    <p class="toc-title">목차</p>
+    <ol>
+      <li><a href="#four">증거가 되려면 갖춰야 할 네 가지</a></li>
+      <li><a href="#how">남기는 방법 3가지와 차이</a></li>
+      <li><a href="#capture">캡처할 때 반드시 보여야 하는 것</a></li>
+      <li><a href="#keep">원본을 지키는 보관법</a></li>
+      <li><a href="#organize">정리 방식 — 타임라인과 쟁점 표</a></li>
+      <li><a href="#share">전달·제출할 때 유의할 점</a></li>
+      <li><a href="#mistakes">자주 하는 실수 5가지</a></li>
+      <li><a href="#faq">자주 묻는 질문</a></li>
+      <li><a href="#summary">정리</a></li>
+    </ol>
+  </nav>
+
+  <h2 id="four">1. 증거가 되려면 갖춰야 할 네 가지</h2>
+  <p>카톡 대화도 재판이나 분쟁 조정에서 자료로 쓰입니다. 다만 "대화를 출력했다"는 것만으로는 부족하고, 아래 네 가지가 함께 있어야 상대가 다툴 틈이 줄어듭니다.</p>
+  <ul>
+    <li><strong>원본성</strong> — 위조·편집이 없다는 것. 캡처 이미지는 편집이 쉽기 때문에, 원본 대화가 남아 있는 기기나 내보낸 원본 파일이 함께 있어야 힘이 생깁니다.</li>
+    <li><strong>연속성</strong> — 앞뒤 맥락이 이어지는 것. 앞뒤가 잘린 캡처는 문장의 의미가 반대로 읽힐 수 있습니다.</li>
+    <li><strong>상대 특정</strong> — 이 대화가 누구와의 대화인지 확인되는 것. 프로필 이름, 전화번호, 대화 상대 표시가 화면에 보여야 합니다.</li>
+    <li><strong>시점</strong> — 언제 오간 대화인지. 날짜 구분선과 메시지 옆 시간이 보여야 합니다.</li>
+  </ul>
+  <p>정리하면 이렇습니다. <strong>누가·언제·무엇을 말했는지가 원본 상태로 남아 있어야</strong> 합니다. 아래 방법들은 모두 이 네 가지를 지키기 위한 것입니다.</p>
+
+  <h2 id="how">2. 남기는 방법 3가지와 차이</h2>
+  <div class="scroll">
+    <table>
+      <tr><th>방법</th><th>장점</th><th>한계</th></tr>
+      <tr>
+        <td>대화 내보내기<br>(텍스트 파일)</td>
+        <td>전체 대화가 시간순으로 한 번에 남고, 검색·복사가 쉽습니다. 통째로 보관하기에 가장 좋습니다.</td>
+        <td>프로필·사진이 빠지는 경우가 있고, 파일 자체만으로는 상대를 특정하기 어려울 수 있습니다.</td>
+      </tr>
+      <tr>
+        <td>화면 캡처</td>
+        <td>상대 이름·날짜·시간이 화면에 그대로 보여 직관적입니다. 특정 장면을 강조하기 좋습니다.</td>
+        <td>잘린 부분, 이어지지 않는 구간이 생기기 쉽고 편집 의심을 받을 수 있습니다.</td>
+      </tr>
+      <tr>
+        <td>녹음·메모</td>
+        <td>통화나 대면 대화의 내용을 남길 수 있습니다.</td>
+        <td>상대 동의 여부에 따라 문제가 될 수 있고(아래 6항), 대화 내용의 일부만 남습니다.</td>
+      </tr>
+    </table>
+  </div>
+  <p>실무적으로는 <strong>내보내기 파일 + 핵심 구간 캡처</strong>를 함께 남기는 방식이 가장 든든합니다. 내보내기로 전체 흐름을 확보하고, 캡처로 쟁점이 되는 장면을 눈에 보이게 만드는 것입니다.</p>
+
+  <h3>카카오톡 대화 내보내기</h3>
+  <p>모바일에서는 대화방 오른쪽 위 메뉴에서 <strong>대화 내용 내보내기</strong>를 선택하면 대화를 파일로 저장하거나 메일로 보낼 수 있습니다. PC 카카오톡에서는 대화방 상단 메뉴에서 <strong>대화 내보내기</strong>를 씁니다. 앱 버전에 따라 메뉴 이름과 위치가 조금씩 다르니, 지금 쓰는 기기에서 한 번 미리 해 두시는 편이 좋습니다. 분쟁이 생긴 뒤에 처음 시도하면 대화가 이미 정리되어 있거나 상대가 나간 방이라 곤란해질 수 있습니다.</p>
+
+  <div class="box tip">
+    <p><strong>미리 해 두면 좋은 것:</strong> 거래·계약·수리처럼 나중에 문제가 될 수 있는 대화는 <strong>끝난 시점에 한 번 내보내 두는 습관</strong>이 가장 효과적입니다. 나중에 모으려면 몇 달 치를 뒤져야 합니다.</p>
+  </div>
+
+  <h2 id="capture">3. 캡처할 때 반드시 보여야 하는 것</h2>
+  <ul class="check">
+    <li>대화 상대의 <strong>프로필 이름</strong>(가능하면 전화번호나 아이디도 함께)</li>
+    <li><strong>날짜 구분선</strong>과 각 메시지의 <strong>시간</strong></li>
+    <li>문제가 된 문장의 <strong>앞뒤 메시지</strong>(최소 한두 개씩)</li>
+    <li>내가 보낸 메시지와 상대 메시지가 <strong>구분되어</strong> 보이는 상태</li>
+    <li>연속 캡처라면 <strong>겹치는 구간</strong>을 남겨 이어지는 것을 확인할 수 있게</li>
+    <li>캡처 일시와 기기 정보를 따로 메모(예: "2026-12-09 21:10, 갤럭시 S23, 카톡 원본")</li>
+  </ul>
+  <p>많이 하는 실수가 <strong>상대 이름을 가린 캡처</strong>입니다. 개인정보를 가리고 싶은 마음은 이해되지만, 상대를 특정할 수 없는 캡처는 "누가 한 말인지 모르는 대화"가 됩니다. 이름을 지워야 하는 상황이라면, 원본은 따로 보관하고 제출용 사본에서만 가리는 방식으로 나눠 두세요.</p>
+
+  <h2 id="keep">4. 원본을 지키는 보관법</h2>
+  <p>가장 흔한 사고는 <strong>기기 교체·앱 삭제·방 나가기</strong>로 대화가 사라지는 것입니다. 상대가 대화방을 나가면 내 화면에서도 상대 메시지가 보이지 않게 되는 경우가 있고, 백업 없이 기기를 바꾸면 대화가 남지 않습니다.</p>
+  <ol>
+    <li><strong>내보낸 파일을 두 곳에 보관</strong>합니다. 휴대폰 저장공간 + 클라우드(또는 내 메일)처럼 서로 다른 곳에 두면 한쪽이 사라져도 남습니다.</li>
+    <li><strong>파일 이름에 날짜와 상대를 붙입니다.</strong> "2026-12-05_수리업체A_대화.txt"처럼요. 나중에 찾는 시간이 크게 줄어듭니다.</li>
+    <li><strong>원본 기기는 초기화하지 말고 보관</strong>합니다. 분쟁이 진행 중이라면 기기 자체가 원본 증거입니다.</li>
+    <li><strong>출력이 필요할 때는 날짜·시간이 함께 인쇄</strong>되도록 합니다. 화면 인쇄가 어려우면 캡처를 문서로 묶어 순서대로 정리합니다.</li>
+    <li><strong>중요한 통지는 문자·내용증명으로 한 번 더</strong> 남깁니다. 카톡은 상대가 삭제하면 흔적이 줄지만, 내용증명은 발송 기록이 우체국에 남습니다.</li>
+  </ol>
+
+  <h2 id="organize">5. 정리 방식 — 타임라인과 쟁점 표</h2>
+  <p>대화를 그대로 제출하면 읽는 사람이 지칩니다. 분쟁을 정리할 때는 <strong>한 장 요약 + 시간순 표 + 원문</strong> 세 층으로 만드는 것이 가장 읽기 좋습니다.</p>
+  <h3>① 한 장 요약</h3>
+  <p>다섯 줄 안쪽으로 씁니다. "언제 어떤 계약을 했고, 무엇이 약속과 달랐고, 상대가 어떤 답을 했고, 내가 무엇을 요구하는지" 순서입니다.</p>
+  <h3>② 시간순 표</h3>
+  <div class="scroll">
+    <table>
+      <tr><th>일시</th><th>누가</th><th>내용(요약)</th><th>근거</th></tr>
+      <tr><td>11. 28. 14:02</td><td>나</td><td>12월 5일까지 수정본 전달 요청, 상대가 확인</td><td>대화 12쪽</td></tr>
+      <tr><td>12. 05. 18:40</td><td>나</td><td>약속일 당일 미수령, 일정 확인 요청</td><td>대화 14쪽</td></tr>
+      <tr><td>12. 06. 09:15</td><td>상대</td><td>"바빠서 못 봤다"며 일정 미확정</td><td>대화 14쪽, 캡처 3</td></tr>
+      <tr><td>12. 09. 10:00</td><td>나</td><td>12월 10일까지 회신 요청, 이후 조건 정리 통지</td><td>문자 캡처</td></tr>
+    </table>
+  </div>
+  <p>표의 '근거' 칸에 원문 위치를 적어 두면, 읽는 사람이 원문을 확인하러 갈 때 길을 잃지 않습니다.</p>
+  <h3>③ 쟁점별 표</h3>
+  <p>쟁점이 두세 개라면 쟁점마다 표를 하나씩 만드는 편이 낫습니다. "일정", "금액", "하자"처럼 나누고, 각 표에 관련 문장만 옮겨 적습니다. 같은 대화를 여러 번 읽지 않아도 됩니다.</p>
+
+  <div class="box warn">
+    <p><strong>주의:</strong> 표에 적는 요약은 사실만 씁니다. "상대가 거짓말함"이 아니라 "상대가 12월 5일 전달이 불가능하다고 말한 적은 없음"처럼 <strong>확인 가능한 형태</strong>로 적어야 반박당하지 않습니다.</p>
+  </div>
+
+  <h2 id="share">6. 전달·제출할 때 유의할 점</h2>
+  <h3>공개 게시는 별개의 문제입니다</h3>
+  <p>억울한 마음에 단체방이나 SNS에 대화를 그대로 올리는 경우가 있습니다. 상대를 특정할 수 있는 대화를 공개하면 <strong>명예훼손이나 개인정보 침해</strong> 문제로 내가 문제가 될 수 있습니다. 분쟁 자료는 1:1로, 필요한 곳에만 전달하는 것이 원칙입니다.</p>
+  <h3>녹음은 '당사자인가'가 갈림길입니다</h3>
+  <p>통신비밀보호법은 다른 사람들 사이의 대화를 몰래 녹음하는 것을 금지합니다. 반면 <strong>내가 대화 당사자인 경우의 녹음</strong>은 허용되는 것으로 이해되고 있습니다. 다만 녹음 파일을 인터넷에 올리거나 제3자에게 퍼뜨리는 것은 별개의 문제이므로, 보관과 공개는 구분해야 합니다. 구체적인 사안은 전문가 확인이 필요합니다.</p>
+  <h3>제출 단계</h3>
+  <p>분쟁이 커지면 <strong>내용증명</strong>으로 의사를 남기게 됩니다. 우체국(인터넷우체국 포함)에서 같은 내용 3통을 작성해 1통은 보관하고 2통을 발송하며, 발송 사실과 도달 시점이 기록으로 남습니다. 재판이나 조정에서는 원본 기기나 내보낸 원본 파일을 함께 제시할 수 있어야 하므로, 정리본만 만들고 원본을 지우는 일은 없어야 합니다.</p>
+
+  <h2 id="mistakes">7. 자주 하는 실수 5가지</h2>
+  <ol>
+    <li><strong>필요한 부분만 캡처</strong> — 앞뒤 맥락이 없으면 의미가 반대로 읽힙니다.</li>
+    <li><strong>상대 이름·날짜를 가림</strong> — 누가 언제 한 말인지 확인할 수 없습니다.</li>
+    <li><strong>대화방을 나감</strong> — 상대 메시지가 내 화면에서 사라질 수 있습니다.</li>
+    <li><strong>기기 초기화</strong> — 원본이 함께 사라집니다. 분쟁 중이라면 기기를 보관하세요.</li>
+    <li><strong>감정적인 마지막 한마디</strong> — 내 쪽에도 문제가 될 문장이 남습니다.</li>
+  </ol>
+
+  <h2 id="faq">8. 자주 묻는 질문</h2>
+  <div class="faq">
+    <p class="q">Q. 캡처만 있어도 증거로 인정되나요?</p>
+    <p class="a">제출은 가능하지만, 편집 가능성이 있어 상대가 부인하면 약해집니다. 원본 기기나 내보낸 원본 파일을 함께 두는 것이 가장 안전합니다.</p>
+
+    <p class="q">Q. 상대가 대화를 삭제하면 어떻게 되나요?</p>
+    <p class="a">내 화면에 남아 있는 내용은 그대로 남습니다. 다만 상대가 방을 나가면 그 사람의 메시지가 보이지 않게 될 수 있으니, 중요한 대화는 그 전에 내보내 두세요.</p>
+
+    <p class="q">Q. 나간 대화방은 복구할 수 있나요?</p>
+    <p class="a">카카오톡은 대화방을 나가면 대화 내용이 기기에서 삭제되며, 별도 백업이 없으면 복구가 어렵습니다. 백업·내보내기를 미리 해 두는 것이 유일한 대비입니다.</p>
+
+    <p class="q">Q. 대화를 녹음하는 건 불법인가요?</p>
+    <p class="a">내가 당사자인 대화의 녹음은 허용되는 것으로 이해되고 있고, 타인 간 대화의 몰래 녹음은 금지됩니다. 녹음의 공개·유포는 또 다른 문제이므로 별도로 판단해야 합니다.</p>
+
+    <p class="q">Q. 상대 동의 없이 대화를 다른 사람에게 보여줘도 되나요?</p>
+    <p class="a">분쟁 해결에 필요한 범위(변호사 상담, 조정·소송 제출 등)를 넘어 공개하면 명예훼손 등의 문제가 될 수 있습니다. 필요한 부분만, 필요한 상대에게 전달하는 것이 안전합니다.</p>
+
+    <p class="q">Q. 얼마나 오래 보관해야 하나요?</p>
+    <p class="a">분쟁이 완전히 끝날 때까지 보관하는 것이 원칙입니다. 시간이 지나면 기억과 자료가 함께 흐려지고, 나중에 권리를 주장하기 어려워질 수 있습니다.</p>
+  </div>
+
+  <h2 id="summary">9. 정리</h2>
+  <p>증거 정리의 핵심은 화려한 기술이 아니라 <strong>때를 놓치지 않는 것</strong>입니다. 대화가 오갈 때 내보내 두고, 캡처에는 상대와 날짜를 남기고, 원본을 두 곳에 보관하고, 한 장 요약과 시간순 표를 만들어 두면 됩니다.</p>
+  <p>대화를 정리하다 보면 어떤 문장이 문제였는지 스스로 보이기 시작합니다. 그 판단을 돕기 위해 대화를 붙여넣어 문제 문장을 표시해 주는 도구를 함께 쓰셔도 됩니다. 다만 이 글과 도구는 참고용이며 법률 자문이 아닙니다.</p>
+
+  <a class="cta" href="../talk-blackbox/">톡블랙박스에서 대화 확인하기 →</a>
+
+  <div class="links">
+    <a href="talk-blame-patterns.html"><strong>이전 글 · 책임전가·회피 패턴 6가지와 팩트 중심 답장법</strong><span>어떤 문장이 쟁점을 흐리는지, 어떻게 되돌리는지</span></a>
+    <a href="rent-true-cost.html"><strong>전월세 계약 전 진짜 월 주거비 계산</strong><span>관리비·대출이자·보증료까지 넣은 실질 지출과 보증금 안전 체크리스트</span></a>
+  </div>
+
+  <footer>
+    <p><a href="../">홈</a> · <a href="./">가이드 전체</a> · <a href="../talk-blackbox/">톡블랙박스</a> · <a href="../privacy.html">개인정보처리방침</a></p>
+    <p>이 글은 일반적인 기록·정리 방법을 소개하는 참고 자료이며 법률 자문이 아닙니다. 증거의 채택 여부와 효력은 사안과 법원의 판단에 따라 달라집니다. © 2026</p>
+  </footer>
+</main>
+</body>
+</html>
