@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>톡블랙박스</title>
+<style>
+  :root {
+    --bg: #f4f5f7;
+    --surface: #ffffff;
+    --surface-sub: #f8fafc;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --line: #e2e8f0;
+    --me: #2563eb;
+    --me-soft: #eff6ff;
+    --other: #e11d48;
+    --other-soft: #fff1f2;
+    --gold: #d97706;
+    --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --surface-sub: #1e293b;
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --line: #1f2937;
+      --me: #60a5fa;
+      --me-soft: rgba(59, 130, 246, 0.16);
+      --other: #fb7185;
+      --other-soft: rgba(244, 63, 94, 0.16);
+      --gold: #fbbf24;
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 960px; margin: 0 auto;
+    padding: 16px 16px calc(36px + env(safe-area-inset-bottom));
+  }
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 10px; margin-bottom: 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo {
+    width: 40px; height: 40px; border-radius: 12px;
+    background: linear-gradient(135deg, #0f172a, #e11d48);
+    color: #fff; display: grid; place-items: center; font-size: 20px; flex-shrink: 0;
+  }
+  h1 { margin: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+  .sub { font-size: 12px; color: var(--muted); }
+  .pro-tag {
+    font-size: 11px; font-weight: 800; padding: 5px 10px; border-radius: 999px;
+    background: var(--surface); border: 1px solid var(--line); color: var(--gold);
+    cursor: pointer; white-space: nowrap;
+  }
+
+  .grid { display: grid; gap: 14px; grid-template-columns: 1fr; }
+  @media (min-width: 780px) {
+    .grid { grid-template-columns: 0.95fr 1.05fr; align-items: start; }
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: 16px; padding: 16px; box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 14px; font-weight: 800; margin: 0 0 10px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .chip {
+    border: 1px solid var(--line); background: var(--surface-sub); color: var(--ink);
+    border-radius: 999px; padding: 6px 11px; font-size: 12px; font-weight: 600;
+    cursor: pointer;
+  }
+  .chip.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+  textarea.input-chat {
+    width: 100%; min-height: 175px; border-radius: 12px;
+    border: 1px solid var(--line); background: var(--surface-sub); color: var(--ink);
+    padding: 12px; font-size: 13px; font-family: inherit; line-height: 1.6;
+    resize: vertical; outline: none;
+  }
+  .hint { font-size: 11px; color: var(--muted); margin-top: 6px; }
+  .btn-main {
+    width: 100%; border: 0; border-radius: 12px; padding: 13px; margin-top: 10px;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
+    font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+
+  /* 판정 카드 */
+  .verdict-box {
+    border-radius: 14px; padding: 14px;
+    background: var(--surface-sub); border: 1px solid var(--line);
+    margin-bottom: 12px;
+  }
+  .verdict-top {
+    display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px;
+  }
+  .verdict-label { font-size: 12px; font-weight: 800; color: var(--muted); }
+  .verdict-badge {
+    font-size: 12px; font-weight: 800; padding: 3px 9px; border-radius: 999px;
+    background: var(--other-soft); color: var(--other);
+  }
+  .ratio-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    font-family: "JetBrains Mono", Pretendard, monospace;
+    margin-bottom: 8px;
+  }
+  .ratio-me { font-size: 26px; font-weight: 800; color: var(--me); }
+  .ratio-vs { font-size: 13px; color: var(--muted); font-weight: 700; }
+  .ratio-other { font-size: 26px; font-weight: 800; color: var(--other); }
+
+  .bar-track {
+    height: 14px; border-radius: 999px; overflow: hidden; display: flex;
+    background: var(--line);
+  }
+  .bar-me { background: var(--me); transition: width 0.3s ease; }
+  .bar-other { background: var(--other); transition: width 0.3s ease; }
+
+  .verdict-summary {
+    margin-top: 10px; font-size: 13px; font-weight: 600;
+  }
+
+  .evidence-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
+  .ev-item {
+    padding: 9px 11px; border-radius: 10px; font-size: 12px;
+    border-left: 3px solid var(--other); background: var(--other-soft);
+  }
+  .ev-item.me { border-left-color: var(--me); background: var(--me-soft); }
+  .ev-tag { font-weight: 800; margin-right: 6px; }
+
+  .reply-tabs { display: flex; gap: 6px; margin-bottom: 8px; }
+  .rtab {
+    flex: 1; border: 1px solid var(--line); background: var(--surface-sub); color: var(--ink);
+    border-radius: 9px; padding: 8px 6px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .rtab.active { background: var(--me); color: #fff; border-color: var(--me); }
+  textarea.reply-out {
+    width: 100%; min-height: 88px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--surface-sub); color: var(--ink);
+    padding: 10px; font-size: 13px; font-family: inherit; line-height: 1.5; resize: none;
+  }
+
+  /* 수익화 제휴/PRO 슬롯 */
+  .biz-box {
+    margin-top: 14px; border: 1px dashed var(--line); border-radius: 14px;
+    padding: 13px; background: var(--surface);
+  }
+  .biz-head {
+    display: flex; justify-content: space-between; font-size: 11px;
+    font-weight: 700; color: var(--muted); margin-bottom: 9px;
+  }
+  .cpa-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .cpa-card {
+    border: 1px solid var(--line); border-radius: 10px; padding: 9px 6px;
+    text-align: center; background: var(--surface-sub); text-decoration: none; color: var(--ink);
+  }
+  .cpa-card strong { display: block; font-size: 12px; margin-top: 2px; }
+  .cpa-card span { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    background: #0f172a; color: #fff; padding: 9px 15px; border-radius: 999px;
+    font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity 0.2s;
+  }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">⚖️</div>
+      <div>
+        <h1>톡블랙박스</h1>
+        <div class="sub">카톡·문자 대화 과실비율 & 반박 답장 판독기</div>
+      </div>
+    </div>
+    <button class="pro-tag" id="proBtn" type="button">PRO 증거PDF</button>
+  </header>
+
+  <div class="grid">
+    <!-- 입력 영역 -->
+    <div class="card">
+      <div class="card-title">
+        <span>💬 대화 붙여넣기</span>
+        <span style="font-size:11px;color:var(--muted);">서버 전송 없음</span>
+      </div>
+
+      <div class="chips" id="modeChips">
+        <button class="chip active" data-mode="work" type="button">💼 직장·거래처</button>
+        <button class="chip" data-mode="love" type="button">💔 연인·부부</button>
+        <button class="chip" data-mode="trade" type="button">📦 중고·금전</button>
+      </div>
+
+      <div class="chips" id="sampleChips">
+        <button class="chip" data-sample="work" type="button">예시1: 갑질 거래처</button>
+        <button class="chip" data-sample="love" type="button">예시2: 말 돌리는 연인</button>
+        <button class="chip" data-sample="trade" type="button">예시3: 중고 네고 잠수</button>
+      </div>
+
+      <textarea class="input-chat" id="chatInput" placeholder="나: ...&#10;상대: ...&#10;형식으로 카톡이나 문자를 붙여넣어 보세요."></textarea>
+      <div class="hint">줄 앞에 <b>나:</b> / <b>상대:</b> 로 구분하면 정확도가 올라가요.</div>
+      <button class="btn-main" id="analyzeBtn" type="button">⚖️ 과실비율 판독하기</button>
+    </div>
+
+    <!-- 판정 결과 영역 -->
+    <div class="card">
+      <div class="card-title"><span>📋 블랙박스 판정서</span></div>
+
+      <div class="verdict-box">
+        <div class="verdict-top">
+          <span class="verdict-label">대화 과실비율</span>
+          <span class="verdict-badge" id="verdictBadge">상대 책임 우세</span>
+        </div>
+        <div class="ratio-row">
+          <span class="ratio-me">나 <span id="mePct">25</span>%</span>
+          <span class="ratio-vs">VS</span>
+          <span class="ratio-other">상대 <span id="otherPct">75</span>%</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-me" id="barMe" style="width:25%"></div>
+          <div class="bar-other" id="barOther" style="width:75%"></div>
+        </div>
+        <div class="verdict-summary" id="verdictSummary">상대의 책임전가·일방 통보 표현이 감지되었어요.</div>
+      </div>
+
+      <div class="card-title" style="margin-top:4px;"><span>🔍 문제 문장 포착</span></div>
+      <div class="evidence-list" id="evidenceList"></div>
+
+      <div class="card-title" style="margin-top:6px;"><span>✍️ 바로 보내는 답장 3종 (길게 눌러 복사)</span></div>
+      <div class="reply-tabs" id="replyTabs">
+        <button class="rtab active" data-tone="fact" type="button">차분 팩트형</button>
+        <button class="rtab" data-tone="soft" type="button">부드러운 풀기</button>
+        <button class="rtab" data-tone="firm" type="button">단호 선긋기</button>
+      </div>
+      <textarea class="reply-out" id="replyOut" readonly></textarea>
+    </div>
+  </div>
+
+  <!-- 💰 수익화 슬롯: 실제 배포 시 애드센스 + 상황별 고단가 제휴 CPA 연결 -->
+  <div class="biz-box">
+    <div class="biz-head">
+      <span>💡 분쟁 해결 연결 (수익화 제휴 슬롯)</span>
+      <span>애드센스 · CPA 영역</span>
+    </div>
+    <div class="cpa-grid">
+      <a class="cpa-card" href="#cpa-law" onclick="return tapBiz(event, '비대면 법률·노무 상담 CPA')">
+        ⚖️<strong>15분 법률상담</strong><span>건당 3~5만 제휴</span>
+      </a>
+      <a class="cpa-card" href="#cpa-mind" onclick="return tapBiz(event, '연애·부부 심리상담 CPA')">
+        🧠<strong>심리상담 연결</strong><span>비대면 상담 제휴</span>
+      </a>
+      <a class="cpa-card" href="#cpa-pdf" onclick="return tapBiz(event, '증거 타임라인 PDF 유료결제')">
+        📄<strong>증거 PDF 저장</strong><span>건당 990원 결제</span>
+      </a>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast">안내</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const SAVE_KEY = "talk_blackbox_last";
+
+const SAMPLES = {
+  work: `나: 지난주 금요일까지 수정본 주시기로 했는데 아직 연락이 없으셔서 확인차 연락드립니다.\n상대: 아 바빠서 못 봤는데 그걸 꼭 지금 재촉해야 하나요? 원래 이쪽 일은 다 유동적이에요.\n나: 일정이 밀리면 저희 쪽 후속 작업도 멈춰서 최소한 언제 가능한지만 알려주시면 좋겠습니다.\n상대: 그렇게 빡빡하게 구시면 다음부터 같이 일하기 어렵죠. 알아서 할게요.`,
+  love: `나: 오늘 7시에 보기로 했는데 6시 50분에 취소하면 어떡해? 미리 말해줄 수 있었잖아.\n상대: 나도 갑자기 생긴 일인데 왜 나만 죄인 만들어? 너는 예민하게 굴지 좀 마.\n나: 화내는 게 아니라 다음부턴 최소 2시간 전에만 알려달라는 거야.\n상대: 됐어, 또 시작이네. 그만 말하자.`,
+  trade: `나: 입금 확인됐고 내일 오전 중으로 택배 접수 후 송장 보내드릴게요.\n상대: 근데 생각해보니 기스 있을 것 같은데 3만원만 깎아주세요. 안 되면 그냥 환불해주시고요.\n나: 글에 이미 무하자·교환환불 불가라고 적혀 있었고 포장까지 마친 상태입니다.\n상대: 아 그럼 신고할게요 알아서 하세요.`
+};
+
+// 한국어 대화 패턴 분석 규칙 (배포 시 LLM API로 교체 가능: // fetch('/api/analyze', ...))
+const OTHER_SIGNALS = [
+  { re: /원래 다|유동적|빡빡|예민|죄인|또 시작|알아서 해|신고할|고소/, tag: "책임전가·압박", weight: 22 },
+  { re: /왜 나만|그만 말하자|됐어|바빠서 못|할 말 없/, tag: "대화 회피·차단", weight: 18 },
+  { re: /깎아주|환불해|공짜|서비스로|무리/, tag: "일방 조건 변경", weight: 16 },
+  { re: /야|너는|어쩌라고|맘대로/, tag: "공격적 어조", weight: 15 }
+];
+const ME_SIGNALS = [
+  { re: /짜증|미쳤|최악|한심|병신|닥쳐/, tag: "감정적 비난", weight: 22 },
+  { re: /무조건|당장|지금 당장|책임져/, tag: "강압적 요구", weight: 14 },
+  { re: /죄송|미안|제 불찰/, tag: "일방 사과", weight: 8 }
+];
+
+let currentMode = "work";
+let currentTone = "fact";
+let currentReplies = { fact: "", soft: "", firm: "" };
+
+function showToast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 1800);
+}
+
+function tapBiz(e, label) {
+  e.preventDefault();
+  showToast(label + " — 배포 시 실제 결제/제휴로 연결됩니다");
+  return false;
+}
+
+function analyze() {
+  const raw = $("chatInput").value.trim();
+  if (!raw) return;
+  localStorage.setItem(SAVE_KEY, raw);
+
+  const lines = raw.split(/\n+/).map(s => s.trim()).filter(Boolean);
+  let meFault = 15, otherFault = 15;
+  const evidences = [];
+
+  lines.forEach((line) => {
+    const isOther = /^(상대|상대방|거래처|구매자|남친|여친|팀장|사장)\s*[:：]/.test(line);
+    const isMe = /^(나|본인|판매자)\s*[:：]/.test(line);
+    const body = line.replace(/^[^:：]+[:：]\s*/, "");
+
+    if (isOther || !isMe) {
+      OTHER_SIGNALS.forEach((sig) => {
+        if (sig.re.test(body)) {
+          otherFault += sig.weight;
+          evidences.push({ who: "other", tag: sig.tag, text: body });
+        }
+      });
+    }
+    if (isMe) {
+      ME_SIGNALS.forEach((sig) => {
+        if (sig.re.test(body)) {
+          meFault += sig.weight;
+          evidences.push({ who: "me", tag: sig.tag, text: body });
+        }
+      });
+    }
+  });
+
+  if (evidences.length === 0) {
+    otherFault += 20;
+    evidences.push({ who: "other", tag: "감정/입장 차이", text: "뚜렷한 공격 표현은 없지만 합의 기준이 어긋난 상태입니다." });
+  }
+
+  const sum = meFault + otherFault;
+  const mePct = Math.max(5, Math.min(95, Math.round((meFault / sum) * 100)));
+  const otherPct = 100 - mePct;
+
+  $("mePct").textContent = mePct;
+  $("otherPct").textContent = otherPct;
+  $("barMe").style.width = mePct + "%";
+  $("barOther").style.width = otherPct + "%";
+
+  const badge = $("verdictBadge");
+  const summary = $("verdictSummary");
+  if (otherPct >= 65) {
+    badge.textContent = "상대 과실 우세";
+    summary.textContent = `상대의 일방 통보·책임전가 비중이 높아요(${otherPct}%). 감정 대응 대신 팩트 기록만 남기세요.`;
+  } else if (mePct >= 65) {
+    badge.textContent = "내 말투 주의";
+    summary.textContent = `내용과 별개로 내 쪽 표현이 거칠어 보여요(${mePct}%). 아래 순화 답장으로 수위를 낮추는 게 유리해요.`;
+  } else {
+    badge.textContent = "쌍방 소통 오류";
+    summary.textContent = `양쪽 기대치가 어긋난 5:5 구간이에요. 조건을 숫자와 시간으로 딱 잘라 말하는 게 좋아요.`;
+  }
+
+  const evWrap = $("evidenceList");
+  evWrap.innerHTML = "";
+  evidences.slice(0, 4).forEach((ev) => {
+    const div = document.createElement("div");
+    div.className = "ev-item" + (ev.who === "me" ? " me" : "");
+    div.innerHTML = `<span class="ev-tag">[${ev.who === "me" ? "나" : "상대"} · ${ev.tag}]</span>${ev.text.slice(0, 58)}${ev.text.length > 58 ? "…" : ""}`;
+    evWrap.appendChild(div);
+  });
+
+  buildReplies(otherPct);
+}
+
+function buildReplies(otherPct) {
+  if (currentMode === "work") {
+    currentReplies = {
+      fact: "감정적인 부분은 빼고 일정 기준으로만 말씀드릴게요. 지난번 합의된 마감일 기준으로 지연되고 있어, 오늘 오후 5시까지 확정 일정을 회신해 주셔야 다음 공정을 진행할 수 있습니다.",
+      soft: "바쁘신 와중에 일정 조율이 쉽지 않으신 점 이해합니다. 다만 저희 쪽 후속 일정도 물려 있어서, 대략적인 완료 시점만 오늘 중으로 공유해 주시면 맞춰 보겠습니다.",
+      firm: "사전 합의된 일정이 계속 미뤄지면 저희도 더 이상 진행이 어렵습니다. 금일 중 확정 답변이 없으면 기존 조건대로 정리하겠습니다."
+    };
+  } else if (currentMode === "love") {
+    currentReplies = {
+      fact: "내가 서운한 건 취소 자체보다 10분 전에 통보받은 부분이야. 다음부터는 변동이 생기면 최소 2시간 전에만 먼저 알려줘.",
+      soft: "갑작스러운 일 생겨서 너도 당황했겠지. 그래도 기다리면서 나도 속상했으니까 다음엔 조금만 미리 말해 주면 좋겠어.",
+      firm: "지금은 대화가 감정으로만 흐르는 것 같아. 서로 진정된 뒤에 약속 시간 지키는 기준부터 다시 이야기하자."
+    };
+  } else {
+    currentReplies = {
+      fact: "게시글에 사전 안내드린 대로 무하자·단순 변심 환불 불가 조건으로 거래가 성사되었습니다. 약속한 조건 그대로 진행 부탁드립니다.",
+      soft: "받아보시기 전에 걱정이 되시는 마음은 이해합니다. 원하시면 포장 전 촬영해 둔 상태 사진 다시 보내드릴게요.",
+      firm: "이미 합의·입금 완료된 건이며 사후 일방 네고는 어렵습니다. 사전 고지된 거래 기준대로 처리하겠습니다."
+    };
+  }
+  renderReply();
+}
+
+function renderReply() {
+  $("replyOut").value = currentReplies[currentTone] || "";
+}
+
+document.querySelectorAll("#modeChips .chip").forEach((b) => {
+  b.onclick = () => {
+    document.querySelectorAll("#modeChips .chip").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    currentMode = b.dataset.mode;
+    analyze();
+  };
+});
+
+document.querySelectorAll("#sampleChips .chip").forEach((b) => {
+  b.onclick = () => {
+    const k = b.dataset.sample;
+    currentMode = k;
+    document.querySelectorAll("#modeChips .chip").forEach(x => x.classList.toggle("active", x.dataset.mode === k));
+    $("chatInput").value = SAMPLES[k];
+    analyze();
+  };
+});
+
+document.querySelectorAll("#replyTabs .rtab").forEach((b) => {
+  b.onclick = () => {
+    document.querySelectorAll("#replyTabs .rtab").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    currentTone = b.dataset.tone;
+    renderReply();
+  };
+});
+
+$("analyzeBtn").onclick = analyze;
+$("proBtn").onclick = () => showToast("PRO: 카톡 내보내기 전체 분석 · PDF 증거 정리 (유료 모델 슬롯)");
+
+const saved = localStorage.getItem(SAVE_KEY);
+$("chatInput").value = saved || SAMPLES.work;
+analyze();
+</script>
+</body>
+</html>
