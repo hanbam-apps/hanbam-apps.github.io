@@ -187,6 +187,7 @@
 
   @media (min-width:720px){
     .top{max-width:860px;margin:0 auto;padding:18px 24px 10px}
+    .species{max-width:380px}
     .tabs{max-width:860px;margin:0 auto;padding:8px 24px;border-radius:0 0 14px 14px}
     main{max-width:860px;padding:16px 24px 24px}
     .quick{gap:12px}
@@ -335,7 +336,7 @@
     <h3 id="sheetTitle"></h3>
     <p class="lede" id="sheetLede"></p>
     <div id="sheetBody"></div>
-    <a class="vet" href="https://map.kakao.com/?q=24시+동물병원">🏥 24시 동물병원 찾기</a>
+    <a class="vet" id="vetLink" href="https://map.kakao.com/?q=24시+동물병원">🏥 24시 동물병원 찾기</a>
     <p class="sheet-note">참고용 안내입니다 · 수의사 진료를 대신하지 않아요</p>
   </div>
 </div>
@@ -913,6 +914,7 @@ function openSymptom(id){
   s.dont.forEach(function(x){ b += '<li>'+x+'</li>'; });
   b += '</ul>';
   document.getElementById('sheetBody').innerHTML = b;
+  document.getElementById('vetLink').style.display = '';
   showSheet();
 }
 
@@ -940,6 +942,7 @@ function openBehavior(id){
   b += '<li>'+s.lines[1]+'</li><li>'+s.lines[2]+'</li>';
   b += '</ul>';
   document.getElementById('sheetBody').innerHTML = b;
+  document.getElementById('vetLink').style.display = 'none';
   showSheet();
 }
 
