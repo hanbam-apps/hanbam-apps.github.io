@@ -1,3 +1,1582 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="UTF-8"><title>마지막 산책</title></head>
-<body>준비 중입니다.</body></html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-X62CJT5SRE"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-X62CJT5SRE');
+</script>
+<!-- Google AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4244973551003214" crossorigin="anonymous"></script>
+<link rel="canonical" href="https://hanbam-apps.github.io/last-walk/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="한밤앱스">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="마지막 산책 · 반려동물 장례 안내 플랫폼">
+<meta property="og:description" content="동물장묘업 허가업체 찾기·비교, 체중별 화장 비용 참고 예상가 계산, 이별 전후 행정 체크리스트, 보호자 상담과 업체 입점 신청까지 한 화면에서.">
+<meta property="og:url" content="https://hanbam-apps.github.io/last-walk/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="마지막 산책 · 반려동물 장례 안내 플랫폼">
+<meta name="twitter:description" content="동물장묘업 허가업체 찾기·비교, 화장 비용 참고 예상가 계산, 이별 전후 행정 체크리스트를 한 화면에서.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "마지막 산책",
+  "url": "https://hanbam-apps.github.io/last-walk/",
+  "applicationCategory": "LifestyleApplication",
+  "inLanguage": "ko",
+  "operatingSystem": "Web",
+  "description": "동물장묘업 허가업체 찾기·비교, 체중별 화장 비용 참고 예상가 계산, 이별 전후 행정 체크리스트, 보호자 상담과 업체 입점 신청을 제공하는 반려동물 장례 안내 웹앱.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f3eee3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#11151a" media="(prefers-color-scheme: dark)">
+<title>마지막 산책 · 반려동물 장례 안내·비용 비교</title>
+<meta name="description" content="전국 동물장묘업 허가업체 찾기·비교, 투명 견적 계산기, 이별 전후 행정 체크리스트, 보호자 상담 신청과 업체 입점 신청까지 한 화면에서.">
+<!--
+  ┌──────────────────────────────────────────────────────────────┐
+  │  마지막 산책 · 반려동물 장례 안내 플랫폼 (단일 HTML 파일)      │
+  │                                                              │
+  │  · 외부 라이브러리/CDN 없이 이 파일 하나로 동작합니다.        │
+  │  · GitHub Pages, 웹호스팅, 피클 미니앱 어디에 올려도 됩니다.   │
+  │  · 실제 서비스로 바꿀 때 손볼 곳은 아래 3군데입니다.           │
+  │    1) 공공데이터 API  → 스크립트 안의 CONFIG.dataApiUrl /      │
+  │                          CONFIG.dataApiKey                     │
+  │    2) 신청서 전송      → CONFIG.submitUrl (Formspree/Apps Script)│
+  │    3) 업체 목록        → PLACES 배열 (지금은 가상 샘플)         │
+  │  자세한 설명은 스크립트 맨 위 [설정 안내] 주석을 읽어주세요.    │
+  └──────────────────────────────────────────────────────────────┘
+-->
+<style>
+  :root{
+    --bg:#f3eee3; --paper:#fffdf7; --paper-2:#f8f2e6;
+    --ink:#232b35; --ink-soft:#3b4551; --muted:#7d7565;
+    --line:#e2d8c4; --line-2:#cfc2a6;
+    --gold:#a2813c; --gold-2:#c9a55f; --gold-soft:#f2e7ca;
+    --btn:#2b3541; --btn-ink:#fbf7ec;
+    --ok:#4e6b53; --ok-soft:#e8efe4; --danger:#8d3b33;
+    --shadow:0 12px 28px rgba(74,58,30,.10);
+    --radius:16px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#11151a; --paper:#1a1f26; --paper-2:#212831;
+      --ink:#ece6d9; --ink-soft:#d3ccbe; --muted:#9a9284;
+      --line:#2c343e; --line-2:#3e4854;
+      --gold:#c9a55f; --gold-2:#e0bf85; --gold-soft:#302818;
+      --btn:#c9a55f; --btn-ink:#171b20;
+      --ok:#8fbfa3; --ok-soft:#24322a; --danger:#ef8a7c;
+      --shadow:0 12px 28px rgba(0,0,0,.5);
+    }
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{-webkit-text-size-adjust:100%}
+  html.modal-open body{overflow:hidden}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+    font-size:15px;line-height:1.55;letter-spacing:-.01em;
+    padding-bottom:calc(150px + env(safe-area-inset-bottom));
+  }
+  h1,h2,h3,h4{font-family:'Hahmlet','Pretendard',serif;font-weight:600;letter-spacing:-.02em;margin:0}
+  p{margin:0}
+  button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer}
+  input,select,textarea{font-family:inherit;font-size:14px;color:inherit}
+  [hidden]{display:none !important}
+  .mono{font-family:'JetBrains Mono','Pretendard',monospace;font-variant-numeric:tabular-nums}
+  .muted{color:var(--muted)}
+  .small{font-size:12px;line-height:1.5}
+  .wrap{width:100%;max-width:1060px;margin:0 auto;padding:0 clamp(14px,4vw,26px)}
+
+  /* ── 머리말 ────────────────────────────── */
+  .masthead{padding:20px 0 0}
+  .brand{display:flex;align-items:center;gap:12px}
+  .mark{flex:0 0 auto;overflow:visible}
+  .mark .flame{transform-origin:20px 22px;animation:flick 3.6s ease-in-out infinite}
+  @keyframes flick{0%,100%{transform:scale(1,1) rotate(0)}40%{transform:scale(.94,1.06) rotate(-1.5deg)}70%{transform:scale(1.03,.97) rotate(1deg)}}
+  @media (prefers-reduced-motion: reduce){.mark .flame{animation:none}}
+  .eyebrow{font-size:10px;letter-spacing:.24em;color:var(--gold);font-weight:700;text-transform:uppercase}
+  h1{font-size:clamp(23px,6.4vw,31px);line-height:1.15;margin-top:2px}
+  .lede{margin-top:12px;font-size:13.5px;color:var(--muted);max-width:44em}
+  .rule{height:1px;margin:18px 0 0;background:linear-gradient(90deg,transparent,var(--line-2) 20%,var(--line-2) 80%,transparent);border:0}
+
+  /* ── 탭 ───────────────────────────────── */
+  .tabs{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);margin-top:14px}
+  .tabs-in{display:flex;gap:6px;overflow-x:auto;padding:9px 0;min-width:0;scrollbar-width:none}
+  .tabs-in::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;display:flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--muted);font-size:13.5px;font-weight:600;white-space:nowrap}
+  .tab svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+  .tab[aria-selected="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+  .tab[aria-selected="true"] svg{stroke:var(--btn-ink)}
+
+  /* ── 패널 공통 ─────────────────────────── */
+  .panel{display:none;padding:20px 0 8px}
+  .panel.on{display:block;animation:fadein .25s ease}
+  @keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:4px}
+  .sec-head h2{font-size:19px;display:flex;align-items:center;gap:8px}
+  .sec-head h2::before{content:"";width:5px;height:5px;background:var(--gold);transform:rotate(45deg);flex:0 0 auto}
+  .sec-sub{font-size:12.5px;color:var(--muted);margin:6px 0 14px;max-width:46em}
+
+  .note{border:1px dashed var(--line-2);border-radius:12px;padding:10px 12px;font-size:11.5px;line-height:1.55;color:var(--muted);background:var(--paper-2);margin-bottom:16px}
+  .note b{color:var(--ink-soft);font-weight:700}
+
+  /* ── 필터 ─────────────────────────────── */
+  .filters{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:12px;margin-bottom:16px}
+  .search{display:flex;align-items:center;gap:8px;height:44px;padding:0 13px;border:1px solid var(--line);border-radius:11px;background:var(--paper-2)}
+  .search svg{width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:1.8;flex:0 0 auto}
+  .search input{flex:1;min-width:0;border:0;background:transparent;outline:none;font-size:14px}
+  .frow{display:flex;align-items:center;gap:8px;margin-top:10px;min-width:0}
+  .flabel{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:.04em;flex:0 0 auto;width:30px}
+  .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;min-width:0;scrollbar-width:none}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:var(--paper);color:var(--ink-soft);font-size:12.5px;white-space:nowrap}
+  .chip.on{background:var(--gold-soft);border-color:var(--gold);color:var(--ink);font-weight:700}
+  .resbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0 10px}
+  .resbar b{font-size:13px}
+  .resbar b span{color:var(--gold)}
+  .sortsel{border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:6px 8px;font-size:12px;color:var(--ink-soft)}
+
+  /* ── 업체 카드 ─────────────────────────── */
+  .grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media (min-width:620px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (min-width:960px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .place{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px 15px 14px;box-shadow:var(--shadow);overflow:hidden}
+  .place::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold-2),transparent);opacity:.7}
+  .seal{position:absolute;top:11px;right:11px;width:44px;height:44px;border-radius:50%;display:grid;place-content:center;text-align:center;font-size:8.5px;line-height:1.2;font-weight:700;letter-spacing:0;color:var(--muted);border:1px dashed var(--line-2);transform:rotate(-9deg);background:var(--paper)}
+  .seal b{display:block;font-size:9px}
+  .seal--ok{color:var(--gold);border:1px solid var(--gold);border-style:solid;box-shadow:inset 0 0 0 2px var(--paper),inset 0 0 0 3px var(--gold)}
+  .place-name{font-size:16.5px;padding-right:52px;line-height:1.3}
+  .place-loc{font-size:11.5px;color:var(--muted);margin-top:3px}
+  .tagrow{display:flex;flex-wrap:wrap;gap:4px;margin-top:9px}
+  .tag{font-size:10.5px;font-weight:600;padding:2px 7px;border-radius:5px;background:var(--paper-2);border:1px solid var(--line);color:var(--ink-soft)}
+  .perm{display:inline-flex;align-items:center;gap:5px;margin-top:9px;font-size:10.5px;font-weight:600;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:3px 7px}
+  .perm svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:2}
+  .price{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin:11px 0 10px;padding:10px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line)}
+  .price-l{font-size:11px;color:var(--muted);line-height:1.4}
+  .price-sub{font-size:10px;opacity:.8}
+  .price b{font-size:20px;line-height:1;letter-spacing:-.03em;white-space:nowrap}
+  .price b .won{font-size:11px;font-family:'Pretendard',sans-serif;margin-left:2px;color:var(--muted)}
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:0;font-size:11.5px}
+  .facts dt{color:var(--muted);font-size:10.5px}
+  .facts dd{margin:0;color:var(--ink-soft);font-weight:600}
+  .place-note{margin-top:9px;font-size:11px;color:var(--muted);line-height:1.45}
+  .place-actions{display:flex;gap:7px;margin-top:12px}
+  .place-actions .btn{flex:1}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 14px;border-radius:11px;border:1px solid var(--line);background:var(--paper);font-size:13px;font-weight:700;line-height:1;transition:transform .08s ease,filter .15s ease}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--btn);border-color:var(--btn);color:var(--btn-ink)}
+  .btn-ghost{background:var(--paper);color:var(--ink-soft)}
+  .btn-ghost.on{background:var(--gold-soft);border-color:var(--gold);color:var(--ink)}
+  .btn.sm{padding:7px 10px;font-size:11.5px;border-radius:9px}
+  .btn.danger{color:var(--danger)}
+  .btn:disabled{opacity:.45}
+  .empty{padding:26px 16px;text-align:center;color:var(--muted);font-size:13px;border:1px dashed var(--line-2);border-radius:var(--radius);background:var(--paper-2)}
+  .empty b{display:block;color:var(--ink-soft);margin-bottom:6px;font-size:14px}
+
+  /* ── 계산기 ────────────────────────────── */
+  .calc{display:grid;grid-template-columns:1fr;gap:14px}
+  @media (min-width:860px){.calc{grid-template-columns:1.15fr .85fr;align-items:start}}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:15px}
+  .card h3{font-size:14px;margin-bottom:10px}
+  .wt{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .wt button{padding:11px 10px;border-radius:11px;border:1px solid var(--line);background:var(--paper-2);text-align:left;font-size:12.5px}
+  .wt button b{display:block;font-size:13px;font-family:'Pretendard',sans-serif}
+  .wt button span{font-size:10.5px;color:var(--muted)}
+  .wt button.on{border-color:var(--gold);background:var(--gold-soft)}
+  .wt button.on span{color:var(--ink-soft)}
+  .opt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+  .opt:first-of-type{border-top:0}
+  .opt-l{font-size:13px;font-weight:600}
+  .opt-l small{display:block;font-size:10.5px;color:var(--muted);font-weight:400;margin-top:1px}
+  .sw{position:relative;flex:0 0 auto;width:46px;height:26px;border-radius:999px;background:var(--line);border:1px solid var(--line-2);transition:background .18s ease}
+  .sw::after{content:"";position:absolute;top:2px;left:2px;width:20px;height:20px;border-radius:50%;background:var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .18s ease}
+  .sw.on{background:var(--gold);border-color:var(--gold)}
+  .sw.on::after{transform:translateX(20px);background:#fff}
+  .fld{display:block;margin-top:9px}
+  .fld span{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-bottom:4px}
+  select.f, input.f, textarea.f{width:100%;padding:10px 11px;border-radius:10px;border:1px solid var(--line);background:var(--paper-2);outline:none}
+  select.f:focus, input.f:focus, textarea.f:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+  textarea.f{resize:vertical;min-height:76px;line-height:1.5}
+
+  .sum{position:sticky;top:64px;background:var(--paper-2);border:1px solid var(--line-2);border-radius:var(--radius);padding:16px}
+  .sum-k{font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:700}
+  .sum-total{display:flex;align-items:baseline;gap:4px;margin:4px 0 2px}
+  .sum-total b{font-family:'JetBrains Mono',monospace;font-size:31px;letter-spacing:-.04em;line-height:1.15}
+  .sum-total span{font-size:12px;color:var(--muted)}
+  .sum-rows{margin:12px 0 0;padding:12px 0 0;border-top:1px dashed var(--line-2);font-size:12px}
+  .sum-row{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+  .sum-row span:last-child{font-family:'JetBrains Mono',monospace;white-space:nowrap}
+  .sum-row.is-mute{color:var(--muted)}
+  .sum-row.is-vat{border-top:1px dotted var(--line-2);margin-top:5px;padding-top:7px}
+  .sum-warn{margin-top:12px;font-size:11px;line-height:1.55;color:var(--muted);background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:9px 10px}
+  .sum-warn b{color:var(--danger)}
+
+  /* ── 체크리스트 ────────────────────────── */
+  .chk-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:16px}
+  .chk-top > div{flex:1 1 130px;min-width:0}
+  @media (max-width:430px){.chk-top .btn{margin-left:0;width:100%;order:3}}
+  .ring{flex:0 0 auto}
+  .chk-top h3{font-size:15px}
+  .chk-top p{font-size:11.5px;color:var(--muted);margin-top:3px}
+  .chk-top .btn{margin-left:auto;flex:0 0 auto}
+  .chk-group{margin-bottom:18px}
+  .chk-gtitle{font-size:13px;display:flex;align-items:center;gap:8px;margin-bottom:8px;color:var(--ink-soft)}
+  .chk-gnum{width:19px;height:19px;border-radius:50%;background:var(--gold-soft);color:var(--gold);font-family:'JetBrains Mono',monospace;font-size:10.5px;display:grid;place-content:center;flex:0 0 auto}
+  .chk-item{display:flex;gap:11px;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--paper);margin-bottom:7px;cursor:pointer;transition:border-color .15s ease,background .15s ease}
+  .chk-item:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .chk-box{flex:0 0 auto;width:20px;height:20px;border-radius:6px;border:1.5px solid var(--line-2);background:var(--paper-2);margin-top:1px;position:relative}
+  .chk-box::after{content:"";position:absolute;left:5.5px;top:2px;width:5px;height:10px;border:2px solid var(--btn-ink);border-top:0;border-left:0;transform:rotate(42deg) scale(0);transition:transform .15s ease}
+  .chk-item.on{border-color:var(--gold);background:var(--gold-soft)}
+  .chk-item.on .chk-box{background:var(--gold);border-color:var(--gold)}
+  .chk-item.on .chk-box::after{transform:rotate(42deg) scale(1)}
+  .chk-t{display:block;font-size:13.5px;font-weight:700;line-height:1.4}
+  .chk-item.on .chk-t{color:var(--ink-soft)}
+  .chk-d{display:block;font-size:11.5px;color:var(--muted);line-height:1.55;margin-top:3px}
+  .chk-link{display:inline-block;margin-top:6px;font-size:11.5px;font-weight:700;color:var(--gold);text-decoration:underline;text-underline-offset:2px}
+  .chk-item.on .chk-d{color:var(--ink-soft);opacity:.8}
+
+  /* ── 신청 ─────────────────────────────── */
+  .seg{display:flex;gap:6px;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:16px}
+  .seg button{flex:1;padding:9px 8px;border-radius:9px;border:0;background:transparent;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .seg button.on{background:var(--paper);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+  .form{padding:16px}
+  .fgrid{display:grid;grid-template-columns:1fr;gap:0 12px}
+  @media (min-width:560px){.fgrid{grid-template-columns:1fr 1fr}}
+  .fgrid .full{grid-column:1/-1}
+  .fld em{font-style:normal;color:var(--danger);margin-left:2px}
+  input.f.bad, select.f.bad, textarea.f.bad{border-color:var(--danger);box-shadow:0 0 0 3px rgba(141,59,51,.12)}
+  .consent{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--paper-2)}
+  .consent.bad{border-color:var(--danger)}
+  .consent-h{font-size:12px;font-weight:800;margin-bottom:6px}
+  .consent ul{margin:0;padding-left:16px;font-size:11px;color:var(--muted);line-height:1.6}
+  .consent ul b{color:var(--ink-soft)}
+  .checkline{display:flex;gap:9px;align-items:flex-start;margin-top:10px;font-size:12px;font-weight:700;cursor:pointer}
+  .checkline input{width:18px;height:18px;margin:1px 0 0;accent-color:var(--gold);flex:0 0 auto}
+  .checkline span{display:block;font-weight:700}
+  .checkline small{display:block;font-weight:400;color:var(--muted);font-size:10.5px;margin-top:1px}
+  .form-actions{display:flex;gap:8px;margin-top:16px}
+  .form-actions .btn{flex:1;padding:13px}
+  .submit-note{margin-top:9px;font-size:10.5px;color:var(--muted);line-height:1.55}
+  .divider{display:flex;align-items:center;gap:10px;margin:22px 0 12px;color:var(--muted);font-size:11px;letter-spacing:.1em}
+  .divider::before,.divider::after{content:"";height:1px;background:var(--line);flex:1}
+
+  .req{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+  .req-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .req-badge{font-size:10px;font-weight:800;padding:2px 7px;border-radius:5px;background:var(--gold-soft);color:var(--gold)}
+  .req-badge.partner{background:var(--ok-soft);color:var(--ok)}
+  .req-head b{font-size:13px}
+  .req-time{font-size:10.5px;color:var(--muted);margin-left:auto}
+  .req-meta{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.5}
+  .req-actions{display:flex;gap:6px;margin-top:10px}
+  .req-actions .btn{flex:0 0 auto}
+  .req-actions .btn.danger{margin-left:auto}
+
+  /* ── 하단 고정: 비교 트레이 + 법적 고지 ── */
+  .bottom-stack{position:fixed;left:0;right:0;bottom:0;z-index:40}
+  .tray{background:var(--paper);border-top:1px solid var(--gold);padding:9px clamp(14px,4vw,26px);box-shadow:0 -8px 22px rgba(0,0,0,.10)}
+  .tray-in{max-width:1060px;margin:0 auto;display:flex;align-items:center;gap:8px}
+  .tray-list{display:flex;gap:5px;overflow-x:auto;min-width:0;flex:1;scrollbar-width:none}
+  .tray-list::-webkit-scrollbar{display:none}
+  .tray-chip{flex:0 0 auto;font-size:11px;padding:5px 9px;border-radius:999px;border:1px solid var(--line);background:var(--paper-2);white-space:nowrap;max-width:170px;overflow:hidden;text-overflow:ellipsis}
+  .tray-chip span{color:var(--muted);margin-left:3px}
+  .tray .btn{flex:0 0 auto;padding:9px 12px;font-size:12px}
+  .legal{background:var(--paper-2);border-top:1px solid var(--line);padding:7px clamp(14px,4vw,26px) calc(7px + env(safe-area-inset-bottom))}
+  .legal p{max-width:1060px;margin:0 auto;font-size:10px;line-height:1.5;color:var(--muted);text-align:center;letter-spacing:-.02em;font-weight:500}
+  .legal b{color:var(--ink-soft);font-weight:700}
+
+  /* ── 토스트 / 모달 ─────────────────────── */
+  .toast{position:fixed;left:50%;bottom:calc(158px + env(safe-area-inset-bottom));transform:translate(-50%,10px);z-index:120;max-width:min(88vw,420px);background:var(--btn);color:var(--btn-ink);padding:11px 15px;border-radius:12px;font-size:12.5px;font-weight:600;line-height:1.45;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;box-shadow:0 10px 26px rgba(0,0,0,.24)}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+  .modal{position:fixed;inset:0;z-index:150;display:flex;align-items:flex-end;justify-content:center}
+  .veil{position:absolute;inset:0;background:rgba(20,18,14,.5);backdrop-filter:blur(2px)}
+  .sheet{position:relative;width:100%;max-width:640px;max-height:86vh;overflow:auto;background:var(--paper);border-radius:18px 18px 0 0;border:1px solid var(--line);padding:16px 16px calc(18px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.3)}
+  @media (min-width:700px){.modal{align-items:center;padding:20px}.sheet{border-radius:18px;max-height:82vh}}
+  .sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .sheet-head h3{font-size:16px}
+  .xbtn{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--paper-2);font-size:16px;line-height:1;display:grid;place-content:center;flex:0 0 auto}
+  .modal-actions{display:flex;gap:8px;margin-top:14px}
+  .modal-actions .btn{flex:1}
+  .copybox{width:100%;min-height:180px;border:1px solid var(--line);border-radius:10px;background:var(--paper-2);padding:11px;font-size:12px;line-height:1.6;resize:vertical;font-family:'Pretendard',sans-serif}
+  .tablewrap{overflow-x:auto;min-width:0;border:1px solid var(--line);border-radius:10px}
+  table.cmp{border-collapse:collapse;width:100%;font-size:11.5px;min-width:420px}
+  table.cmp th,table.cmp td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
+  table.cmp thead th,table.cmp tr:first-child th{background:var(--paper-2);font-size:11px}
+  table.cmp tr:first-child th{font-weight:800;color:var(--ink)}
+  table.cmp th{color:var(--muted);font-weight:700;white-space:nowrap}
+  table.cmp td{color:var(--ink-soft);font-weight:600}
+  table.cmp tr:last-child th,table.cmp tr:last-child td{border-bottom:0}
+  .legal-body{font-size:12.5px;line-height:1.7;color:var(--ink-soft)}
+  .legal-body h4{font-size:13px;margin:12px 0 4px}
+  .legal-body ul{margin:0;padding-left:17px}
+
+  .legal .site-foot{margin-top:10px;font-size:11.5px;color:var(--muted)}
+  .legal .site-foot a{color:inherit}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 40 56" width="34" height="48" aria-hidden="true">
+        <ellipse cx="20" cy="17" rx="13" ry="15" fill="var(--gold-2)" opacity=".13"/>
+        <path class="flame" d="M20 6c3.6 4.6 5.4 7.9 5.4 10.6 0 3.7-2.4 6.5-5.4 6.5s-5.4-2.8-5.4-6.5C14.6 13.9 16.4 10.6 20 6z" fill="var(--gold-2)"/>
+        <rect x="14" y="26" width="12" height="26" rx="3" fill="var(--paper)" stroke="var(--gold)" stroke-width="1.2"/>
+        <rect x="16.6" y="28.4" width="6.8" height="3" rx="1.4" fill="var(--gold-soft)"/>
+      </svg>
+      <div>
+        <div class="eyebrow">반려동물 장례 · 추모</div>
+        <h1>마지막 산책</h1>
+      </div>
+    </div>
+    <p class="lede">떠나보내는 날, 견적부터 떨지 않도록. 전국 동물장묘업 허가업체를 비교하고, 비용과 행정 절차를 미리 확인하세요.</p>
+    <hr class="rule">
+  </header>
+
+  <nav class="tabs" aria-label="주요 화면">
+    <div class="tabs-in" role="tablist">
+      <button class="tab" role="tab" id="tab-find" aria-selected="true" aria-controls="panel-find" data-tab="find">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>장례식장 찾기
+      </button>
+      <button class="tab" role="tab" id="tab-calc" aria-selected="false" aria-controls="panel-calc" data-tab="calc">
+        <svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M8 7h8M8 12h2M12 12h2M16 12h.5M8 16h2M12 16h2"/></svg>견적 계산기
+      </button>
+      <button class="tab" role="tab" id="tab-check" aria-selected="false" aria-controls="panel-check" data-tab="check">
+        <svg viewBox="0 0 24 24"><path d="M4 6h3M4 12h3M4 18h3M10 6h10M10 12h10M10 18h10"/></svg>체크리스트
+      </button>
+      <button class="tab" role="tab" id="tab-apply" aria-selected="false" aria-controls="panel-apply" data-tab="apply">
+        <svg viewBox="0 0 24 24"><path d="M4 4l16 8-16 8 3-8-3-8z"/></svg>신청
+      </button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ══ 1. 찾기 ══════════════════════════════════════ -->
+    <section class="panel on" id="panel-find" role="tabpanel" aria-labelledby="tab-find">
+      <div class="sec-head"><h2>전국 장례식장 찾기</h2></div>
+      <p class="sec-sub">지역과 시설로 좁히고, 마음에 드는 곳은 최대 3곳까지 담아 나란히 비교하세요.</p>
+
+      <div class="note" id="dataMode">
+        <b>샘플 데이터입니다.</b> 업체명·주소·가격은 기능 시연용 가상 예시이며, 실제 허가번호는 공공데이터포털
+        「행정안전부_동물_동물장묘업 조회서비스」 연동 또는 업체 확인 후 표시됩니다. 모든 금액은 <b>참고 예상가</b>입니다.
+      </div>
+
+      <div class="filters">
+        <label class="search">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
+          <input type="search" id="q" placeholder="업체명·지역으로 검색 (예: 대전, 봉안)" aria-label="검색어">
+        </label>
+        <div class="frow">
+          <span class="flabel">지역</span>
+          <div class="chips" id="regionChips" role="group" aria-label="지역 필터"></div>
+        </div>
+        <div class="frow">
+          <span class="flabel">시설</span>
+          <div class="chips" id="typeChips" role="group" aria-label="시설 필터"></div>
+        </div>
+      </div>
+
+      <div class="resbar">
+        <b id="count">0곳</b>
+        <select class="sortsel" id="sort" aria-label="정렬">
+          <option value="reco">추천순</option>
+          <option value="price">가격 낮은순</option>
+          <option value="name">이름순</option>
+        </select>
+      </div>
+
+      <div class="grid" id="grid"></div>
+    </section>
+
+    <!-- ══ 2. 견적 계산기 ═══════════════════════════════ -->
+    <section class="panel" id="panel-calc" role="tabpanel" aria-labelledby="tab-calc">
+      <div class="sec-head"><h2>투명 견적 계산기</h2></div>
+      <p class="sec-sub">같은 아이, 같은 화장인데 업체마다 금액이 다릅니다. 미리 조합해 보고 상담할 때 기준으로 쓰세요.</p>
+
+      <div class="calc">
+        <div class="card">
+          <h3>1. 아이의 체중</h3>
+          <div class="wt" id="wtBox"></div>
+          <p class="small muted" style="margin-top:8px">5kg를 넘으면 1kg당 추가 요금을 받는 업체가 많습니다. 상담 때 확인하세요.</p>
+
+          <h3 style="margin-top:20px">2. 기본 장례</h3>
+          <div class="opt">
+            <div class="opt-l">염습 <small>몸을 정돈하고 수의를 입히는 과정</small></div>
+            <button class="sw" type="button" id="swEmbalm" role="switch" aria-checked="false" aria-label="염습 포함"></button>
+          </div>
+          <label class="fld"><span>수의</span><select class="f" id="selClothes"></select></label>
+          <label class="fld"><span>유골함</span><select class="f" id="selUrn"></select></label>
+
+          <h3 style="margin-top:20px">3. 선택 사항</h3>
+          <div class="opt">
+            <div class="opt-l">메모리얼 스톤 <small>유골 일부를 돌로 제작 (약 2~4주)</small></div>
+            <button class="sw" type="button" id="swStone" role="switch" aria-checked="false" aria-label="메모리얼 스톤 추가"></button>
+          </div>
+          <label class="fld"><span>픽업(운구) 서비스</span><select class="f" id="selPickup"></select></label>
+          <div class="opt">
+            <div class="opt-l">부가세 10% 포함해서 보기 <small>업체에 따라 금액이 부가세 별도일 수 있습니다</small></div>
+            <button class="sw" type="button" id="swVat" role="switch" aria-checked="false" aria-label="부가세 포함"></button>
+          </div>
+        </div>
+
+        <div class="sum">
+          <div class="sum-k">예상 합계</div>
+          <div class="sum-total"><b id="calcTotal">0</b><span>원</span></div>
+          <div class="sum-rows" id="calcRows"></div>
+          <div class="sum-warn">
+            실제 비용은 장례식장·무게에 따라 다르므로 방문 전 반드시 업체에 최종 확인하세요.
+            <br><b>표시 금액은 참고 예상가입니다.</b>
+          </div>
+          <button class="btn btn-primary" type="button" id="calcToApply" style="width:100%;margin-top:12px">이 견적으로 상담 신청하기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ 3. 체크리스트 ════════════════════════════════ -->
+    <section class="panel" id="panel-check" role="tabpanel" aria-labelledby="tab-check">
+      <div class="sec-head"><h2>이별 전후 체크리스트</h2></div>
+      <p class="sec-sub">아이가 떠난 뒤 30일은 해야 할 일이 겹칩니다. 하나씩 눌러 지워가세요. 이 기기에 저장됩니다.</p>
+
+      <div class="chk-top">
+        <svg class="ring" viewBox="0 0 64 64" width="62" height="62" aria-hidden="true">
+          <circle cx="32" cy="32" r="27" fill="none" stroke="var(--line)" stroke-width="5"/>
+          <circle id="ringBar" cx="32" cy="32" r="27" fill="none" stroke="var(--gold)" stroke-width="5" stroke-linecap="round"
+                  stroke-dasharray="169.65" stroke-dashoffset="169.65" transform="rotate(-90 32 32)"/>
+        </svg>
+        <div>
+          <h3 id="chkTitle">준비도 0%</h3>
+          <p id="chkSub">아직 남은 항목이 있어요.</p>
+        </div>
+        <button class="btn btn-ghost sm" type="button" id="chkReset">기록 지우기</button>
+      </div>
+
+      <div id="chkList"></div>
+
+      <div class="note" style="margin-top:4px">
+        <b>동물장묘업은 허가제입니다.</b> 동물보호법 제69조에 따라 시·군·구청의 허가를 받은 업체만 영업할 수 있고,
+        무허가 영업은 2년 이하의 징역 또는 2천만 원 이하의 벌금 대상입니다. 상담 전에 허가번호와 허가증을 확인하세요.
+      </div>
+    </section>
+
+    <!-- ══ 4. 신청 ══════════════════════════════════════ -->
+    <section class="panel" id="panel-apply" role="tabpanel" aria-labelledby="tab-apply">
+      <div class="sec-head"><h2>신청</h2></div>
+      <p class="sec-sub">보호자는 상담·예약을, 장례식장은 입점을 신청할 수 있습니다. 접수 내용은 이 기기에 보관되며 복사해 카톡·문자로 바로 보낼 수 있습니다.</p>
+
+      <div class="seg" role="tablist" aria-label="신청 종류">
+        <button type="button" role="tab" aria-selected="true" class="on" data-form="owner">보호자 상담·예약</button>
+        <button type="button" role="tab" aria-selected="false" data-form="partner">장례식장 입점</button>
+      </div>
+
+      <!-- (A) 보호자 -->
+      <form class="card form" id="fOwner" novalidate>
+        <h3 style="font-size:15px;margin-bottom:2px">보호자 상담·예약 신청</h3>
+        <p class="small muted" style="margin-bottom:12px">작성한 내용은 선택한 장례식장에 전달할 수 있도록 정리됩니다.</p>
+        <div class="fgrid">
+          <label class="fld full"><span>희망 장례식장<em>*</em></span>
+            <select class="f" id="oPlace"></select>
+          </label>
+          <label class="fld full" id="oPlaceManualWrap" hidden><span>업체명 직접 입력<em>*</em></span>
+            <input class="f" id="oPlaceText" type="text" placeholder="예: ○○ 반려동물 추모원">
+          </label>
+          <label class="fld"><span>지역<em>*</em></span>
+            <select class="f" id="oRegion"></select>
+          </label>
+          <label class="fld"><span>반려동물 이름<em>*</em></span>
+            <input class="f" id="oPetName" type="text" placeholder="예: 콩이" autocomplete="off">
+          </label>
+          <label class="fld"><span>체중<em>*</em></span>
+            <select class="f" id="oWeight">
+              <option value="5kg 미만">5kg 미만</option>
+              <option value="5~10kg">5~10kg</option>
+              <option value="10~20kg">10~20kg</option>
+              <option value="20kg 이상">20kg 이상</option>
+              <option value="모름">모름 (상담 시 확인)</option>
+            </select>
+          </label>
+          <label class="fld"><span>희망 날짜<em>*</em></span>
+            <input class="f" id="oDate" type="date">
+          </label>
+          <label class="fld"><span>희망 시간</span>
+            <input class="f" id="oTime" type="time">
+          </label>
+          <label class="fld full"><span>보호자 연락처<em>*</em></span>
+            <input class="f" id="oPhone" type="tel" inputmode="tel" placeholder="010-0000-0000" autocomplete="tel">
+          </label>
+          <label class="fld full"><span>요청사항</span>
+            <textarea class="f" id="oNote" placeholder="예: 보호자 참관 희망, 픽업 가능 여부 문의"></textarea>
+          </label>
+        </div>
+
+        <div class="consent" id="oConsentBox">
+          <div class="consent-h">개인정보 수집·이용 및 제3자 제공 동의 (필수)</div>
+          <ul>
+            <li><b>수집 항목</b> — 보호자 연락처, 반려동물 이름·체중, 희망 일시, 요청사항</li>
+            <li><b>이용 목적</b> — 장례 상담·예약 연결, 견적 안내</li>
+            <li><b>제공받는 자</b> — 신청한 장례식장(제휴 업체)</li>
+            <li><b>보유 기간</b> — 상담 종료 후 3개월, 이후 파기</li>
+            <li>동의를 거부할 수 있으나, 이 경우 상담 연결이 어렵습니다.</li>
+          </ul>
+          <label class="checkline"><input type="checkbox" id="oConsent">
+            <span>위 내용을 확인했고 동의합니다<small>동의해야 신청서가 접수됩니다</small></span>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">상담 신청 접수</button>
+        </div>
+        <p class="submit-note">접수 후 ‘접수 내역’에서 내용을 복사해 장례식장에 직접 보내실 수 있습니다. 실제 계약과 결제는 업체와 직접 진행됩니다.</p>
+      </form>
+
+      <!-- (B) 입점 -->
+      <form class="card form" id="fPartner" novalidate hidden>
+        <h3 style="font-size:15px;margin-bottom:2px">장례식장 파트너 입점 신청</h3>
+        <p class="small muted" style="margin-bottom:12px">동물장묘업 허가를 받은 업체만 입점할 수 있습니다. 허가번호는 확인 후 게시됩니다.</p>
+        <div class="fgrid">
+          <label class="fld full"><span>상호명<em>*</em></span>
+            <input class="f" id="pName" type="text" placeholder="예: ○○ 반려동물 추모원">
+          </label>
+          <label class="fld full"><span>동물장묘업 허가번호<em>*</em></span>
+            <input class="f" id="pPermit" type="text" placeholder="예: 제2024-00호 (허가증과 동일하게)">
+          </label>
+          <label class="fld"><span>지역<em>*</em></span>
+            <select class="f" id="pRegion"></select>
+          </label>
+          <label class="fld"><span>기본 화장비 (5kg 기준, 원)<em>*</em></span>
+            <input class="f" id="pPrice" type="number" inputmode="numeric" min="0" step="1000" placeholder="예: 220000">
+          </label>
+          <label class="fld full"><span>주소<em>*</em></span>
+            <input class="f" id="pAddr" type="text" placeholder="예: 대전 유성구 ○○로 00">
+          </label>
+          <label class="fld"><span>담당자 성함<em>*</em></span>
+            <input class="f" id="pManager" type="text" placeholder="예: 홍길동">
+          </label>
+          <label class="fld"><span>담당자 연락처<em>*</em></span>
+            <input class="f" id="pPhone" type="tel" inputmode="tel" placeholder="010-0000-0000">
+          </label>
+          <div class="fld full"><span>제공 시설 (복수 선택)</span>
+            <div class="chips" id="pFacWrap" style="flex-wrap:wrap;overflow:visible"></div>
+          </div>
+        </div>
+
+        <div class="consent" id="pConsentBox">
+          <div class="consent-h">허가 업체 확인 및 개인정보 동의 (필수)</div>
+          <ul>
+            <li>입점 심사 시 동물장묘업 허가증 사본을 요청할 수 있습니다.</li>
+            <li>수집 항목 — 상호, 허가번호, 주소, 담당자 성명·연락처, 기본 요금</li>
+            <li>이용 목적 — 입점 심사, 목록 게시, 보호자 상담 연결</li>
+            <li>보유 기간 — 계약 종료 후 1년</li>
+          </ul>
+          <label class="checkline"><input type="checkbox" id="pTruth">
+            <span>기재한 허가번호가 사실이며 허가증을 제출할 수 있습니다<small>허위 기재 시 게시가 중단됩니다</small></span>
+          </label>
+          <label class="checkline"><input type="checkbox" id="pConsent">
+            <span>개인정보 수집·이용에 동의합니다<small>필수</small></span>
+          </label>
+        </div>
+
+        <div class="form-actions">
+          <button class="btn btn-primary" type="submit">입점 신청 접수</button>
+        </div>
+        <p class="submit-note">허가번호가 확인되지 않은 업체는 목록에 게시하지 않습니다.</p>
+      </form>
+
+      <div class="divider">접수 내역</div>
+      <div id="reqs"></div>
+    </section>
+  </main>
+</div>
+
+<!-- 하단 고정: 비교 트레이 + 법적 고지 -->
+<div class="bottom-stack">
+  <div class="tray" id="tray" hidden>
+    <div class="tray-in">
+      <div class="tray-list" id="trayList"></div>
+      <button class="btn btn-primary" type="button" id="trayGo">비교하기</button>
+    </div>
+  </div>
+  <footer class="legal">
+    <p>본 플랫폼은 동물보호법상 허가된 동물장묘업 정보 안내 및 상담 연결을 제공하며, 실제 장례 용역 계약 및 결제는 해당 장례식장과 직접 이루어집니다. 표시된 금액은 참고 예상가이며 업체 확인 전에는 확정 금액이 아닙니다.</p>
+    <p class="site-foot"><a href="/">한밤앱스 홈</a> · <a href="/privacy.html">개인정보처리방침</a> · 문의 rlsgkdy@naver.com</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="modal" hidden>
+  <div class="veil" data-close="1"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="sheet-head">
+      <h3 id="modalTitle">안내</h3>
+      <button class="xbtn" type="button" id="modalClose" aria-label="닫기">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════════════════════════════
+   [설정 안내] 실제 서비스로 전환할 때 여기만 고치면 됩니다.
+
+   ① 공공데이터 연동 (실제 허가 업체 목록·가격)
+      - 공공데이터포털(data.go.kr) 접속 → 회원가입 → 「행정안전부_동물
+        _동물장묘업 조회서비스」 활용신청 → 일반 인증키(Decoding) 발급
+      - 아래 dataApiUrl 에 활용신청 후 안내되는 "요청 URL"을 그대로 넣고,
+        dataApiKey 에 발급받은 인증키를 넣습니다.
+        예) dataApiUrl: 'https://apis.data.go.kr/0000000/.../getList'
+        (정확한 주소는 활용신청 화면의 '요청 URL'을 복사해 붙여넣으세요)
+      - 공공데이터포털 API는 브라우저 직접 호출(CORS)이 막히는 경우가
+        많습니다. 그때는 구글 Apps Script를 프록시로 두고 그 주소를
+        dataApiUrl 에 넣으세요. (아래 ③의 Apps Script 예시 참고)
+      - 응답 항목 이름이 아래 mapPlace() 의 후보와 다르면, 그 함수의
+        후보 목록에 실제 항목명을 한 줄 추가하면 됩니다.
+
+   ② 신청서 전송 (Formspree 또는 구글시트)
+      - Formspree: formspree.io 가입 → New Form → 받은 주소
+        (https://formspree.io/f/abcdwxyz)를 submitUrl 에 넣습니다.
+      - 구글시트: 시트 생성 → 확장 프로그램 → Apps Script →
+          function doPost(e){ var s=SpreadsheetApp.getActiveSheet();
+            var d=JSON.parse(e.postData.contents);
+            s.appendRow([new Date(), d.kind, d.title, JSON.stringify(d)]);
+            return ContentService.createTextOutput('ok'); }
+        → 배포 → 웹앱 → 액세스: 모든 사용자 → 받은 URL을 submitUrl 에.
+      - 비워두면 전송하지 않고 이 기기에만 저장합니다(복사해서 직접 전달).
+      - ※ 피클 미니앱 화면은 네트워크가 막혀 있어 전송이 되지 않습니다.
+        미니앱에서는 '복사'로 전달하고, 웹호스팅에 올린 뒤 전송을 켜세요.
+
+   ③ 업체 목록
+      - PLACES 배열이 지금의 샘플 데이터입니다. 실제 데이터로 바꾸거나
+        ①을 연결하면 그 목록이 대신 표시됩니다.
+   ══════════════════════════════════════════════════════════════════ */
+var CONFIG = {
+  dataApiUrl: '',   /* ← 공공데이터 요청 URL (없으면 샘플 데이터 사용) */
+  dataApiKey: '',   /* ← 공공데이터 인증키 */
+  submitUrl: ''     /* ← Formspree 주소 또는 Apps Script 웹앱 URL */
+};
+
+(function(){
+  'use strict';
+
+  /* ── 작은 도구들 ─────────────────────────────── */
+  function $(s, r){ return (r || document).querySelector(s); }
+  function $$(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function el(id){ return document.getElementById(id); }
+  function esc(s){
+    return String(s === null || s === undefined ? '' : s).replace(/[&<>"']/g, function(c){
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+  function num(n){
+    var s = String(Math.round(Number(n) || 0));
+    return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  }
+  function closestEl(node, sel){
+    while(node && node !== document){
+      if(node.nodeType === 1){
+        var m = node.matches ? node.matches(sel) : (node.webkitMatchesSelector ? node.webkitMatchesSelector(sel) : false);
+        if(m) return node;
+      }
+      node = node.parentNode;
+    }
+    return null;
+  }
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function fmtTime(iso){
+    var d = new Date(iso);
+    if(isNaN(d.getTime())) return String(iso || '');
+    return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  /* 저장소 — 항목마다 키를 하나씩 씁니다(한 키에 목록 전체를 넣지 않음). */
+  var K_CHK = 'ms.chk.v1.';
+  var K_REQ = 'ms.req.v1.';
+  var LS = {
+    get: function(k){ try { return window.localStorage.getItem(k); } catch(e){ return null; } },
+    set: function(k, v){ try { window.localStorage.setItem(k, v); } catch(e){} },
+    del: function(k){ try { window.localStorage.removeItem(k); } catch(e){} },
+    json: function(k){ try { return JSON.parse(window.localStorage.getItem(k) || 'null'); } catch(e){ return null; } },
+    keys: function(prefix){
+      var out = [];
+      try {
+        for(var i = 0; i < window.localStorage.length; i++){
+          var k = window.localStorage.key(i);
+          if(k && k.indexOf(prefix) === 0) out.push(k);
+        }
+      } catch(e){}
+      return out;
+    }
+  };
+
+  var toastTimer = null;
+  function toast(msg){
+    var t = el('toast');
+    if(!t) return;
+    t.textContent = msg;
+    t.classList.add('on');
+    if(toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(function(){ t.classList.remove('on'); }, 2800);
+  }
+
+  /* 모달 — alert/confirm/prompt 대신 이걸 씁니다. */
+  var lastFocus = null;
+  function openModal(title, html){
+    el('modalTitle').textContent = title;
+    el('modalBody').innerHTML = html;
+    el('modal').hidden = false;
+    document.documentElement.classList.add('modal-open');
+    lastFocus = document.activeElement;
+    var c = el('modalClose');
+    if(c && c.focus) { try { c.focus(); } catch(e){} }
+  }
+  function closeModal(){
+    el('modal').hidden = true;
+    el('modalBody').innerHTML = '';
+    document.documentElement.classList.remove('modal-open');
+    if(lastFocus && lastFocus.focus){ try { lastFocus.focus(); } catch(e){} }
+  }
+  el('modalClose').addEventListener('click', closeModal);
+  el('modal').addEventListener('click', function(e){
+    if(e.target && e.target.getAttribute && e.target.getAttribute('data-close') === '1') closeModal();
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && !el('modal').hidden) closeModal();
+  });
+
+  /* 복사 — 이 화면(안드로이드 웹뷰·아이폰)에서는 navigator.clipboard 가
+     없거나 막혀 있을 수 있어, 항상 글자를 보여주는 시트를 먼저 띄우고
+     그 안에서 복사를 시도합니다. 안 되면 길게 눌러 선택·복사하면 됩니다. */
+  function showCopySheet(text, auto, okMsg){
+    openModal('복사할 내용',
+      '<p class="small muted" id="copyHint">아래 내용을 길게 눌러 전체 선택한 뒤 복사해도 됩니다.</p>' +
+      '<textarea class="copybox" id="copyBox" readonly></textarea>' +
+      '<div class="modal-actions">' +
+      '<button class="btn btn-primary" type="button" id="copyRetry">복사</button>' +
+      '<button class="btn btn-ghost" type="button" data-close="1">닫기</button></div>');
+    var box = el('copyBox');
+    box.value = text;
+    el('copyRetry').addEventListener('click', function(){ tryCopy(text, okMsg); });
+    if(auto){ tryCopy(text, okMsg); }
+    return box;
+  }
+
+  function tryCopy(text, okMsg){
+    var ok = false;
+    try {
+      var box = el('copyBox');
+      if(box){ box.focus(); box.select(); }
+      ok = !!(document.execCommand && document.execCommand('copy'));
+    } catch(e){ ok = false; }
+    if(ok){ toast(okMsg || '복사했어요. 카톡·문자에 붙여넣으세요.'); return true; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        toast(okMsg || '복사했어요. 카톡·문자에 붙여넣으세요.');
+      }, function(){
+        toast('길게 눌러 전체 선택한 뒤 복사해 주세요.');
+      });
+      return true;
+    }
+    toast('길게 눌러 전체 선택한 뒤 복사해 주세요.');
+    return false;
+  }
+
+  function copyText(text, okMsg){
+    showCopySheet(text, true, okMsg);
+  }
+
+  /* ── 업체 데이터 (샘플) ───────────────────────── */
+  var REGIONS = ['전체','수도권','대전·충청','부산·영남','대구·경북','광주·호남','강원·제주'];
+  var TYPES = ['전체','장례식장','화장','봉안','수목장'];
+
+  var PLACES = [
+    {id:'dj1', name:'유성 온천 추모원', group:'대전·충청', city:'대전 유성구', types:['장례식장','화장','봉안'], price:220000, observe:'가능', pickup:'시내 픽업', hours:'09:00–21:00', note:'단독 화장 · 보호자 참관 · 장례확인서 발급'},
+    {id:'dj2', name:'대전 하늘길 장례식장', group:'대전·충청', city:'대전 서구', types:['장례식장','화장'], price:240000, observe:'가능', pickup:'시내 픽업', hours:'24시간', note:'분향실 · 냉장 보관 · 심야 접수'},
+    {id:'sj1', name:'세종 반려동물 문화원', group:'대전·충청', city:'세종', types:['장례식장','화장','수목장'], price:230000, observe:'가능', pickup:'광역 픽업', hours:'09:00–20:00', note:'수목장 · 추모 예식 진행'},
+    {id:'ca1', name:'천안 푸른별 추모원', group:'대전·충청', city:'충남 천안', types:['화장','봉안'], price:210000, observe:'사전 협의', pickup:'시내 픽업', hours:'10:00–19:00', note:'봉안당 운영 · 공동 화장 선택 가능'},
+    {id:'cj1', name:'청주 무심천 추모관', group:'대전·충청', city:'충북 청주', types:['장례식장','화장'], price:215000, observe:'가능', pickup:'시내 픽업', hours:'09:00–21:00', note:'보호자 참관실 별도 운영'},
+    {id:'yg1', name:'용인 숲속 장례식장', group:'수도권', city:'경기 용인', types:['장례식장','화장','봉안','수목장'], price:280000, observe:'가능', pickup:'광역 픽업', hours:'24시간', note:'4가지 방식 모두 운영 · 추모관 상담실'},
+    {id:'sw1', name:'수원 화성 추모원', group:'수도권', city:'경기 수원', types:['장례식장','화장'], price:265000, observe:'가능', pickup:'시내 픽업', hours:'08:00–22:00', note:'당일 화장 · 대기 없이 진행'},
+    {id:'ic1', name:'인천 영종 화장장', group:'수도권', city:'인천 중구', types:['화장'], price:250000, observe:'사전 협의', pickup:'광역 픽업', hours:'09:00–20:00', note:'화장 전용 시설 · 영상 촬영 제공'},
+    {id:'bs1', name:'기장 바다별 추모원', group:'부산·영남', city:'부산 기장군', types:['장례식장','화장','봉안'], price:245000, observe:'가능', pickup:'시내 픽업', hours:'09:00–21:00', note:'바다 추모 · 봉안당 · 참관 가능'},
+    {id:'us1', name:'울산 태화강 추모관', group:'부산·영남', city:'울산 중구', types:['장례식장','화장','수목장'], price:235000, observe:'가능', pickup:'시내 픽업', hours:'10:00–20:00', note:'수목장 · 가족 단위 예식'},
+    {id:'cw1', name:'창원 마산길 추모원', group:'부산·영남', city:'경남 창원', types:['화장','봉안'], price:225000, observe:'사전 협의', pickup:'시내 픽업', hours:'09:00–19:00', note:'봉안 안치 기간별 요금 안내'},
+    {id:'dg1', name:'달성 추모의 숲', group:'대구·경북', city:'대구 달성군', types:['장례식장','화장','수목장'], price:240000, observe:'가능', pickup:'광역 픽업', hours:'09:00–20:00', note:'수목장 전문 · 나무 지정 가능'},
+    {id:'ph1', name:'포항 형산 추모원', group:'대구·경북', city:'경북 포항', types:['화장'], price:215000, observe:'사전 협의', pickup:'시내 픽업', hours:'10:00–19:00', note:'화장 전용 · 소형견 할인'},
+    {id:'gj1', name:'빛고을 추모센터', group:'광주·호남', city:'광주 광산구', types:['장례식장','화장','봉안'], price:230000, observe:'가능', pickup:'시내 픽업', hours:'09:00–21:00', note:'장례식장 · 봉안당 함께 운영'},
+    {id:'jj1', name:'전주 한옥 추모원', group:'광주·호남', city:'전북 전주', types:['화장','수목장'], price:210000, observe:'가능', pickup:'시내 픽업', hours:'09:00–19:00', note:'수목장 · 한지 수의 선택'},
+    {id:'wj1', name:'원주 치악 추모관', group:'강원·제주', city:'강원 원주', types:['장례식장','화장'], price:220000, observe:'가능', pickup:'시내 픽업', hours:'09:00–20:00', note:'당일 진행 · 보호자 참관'},
+    {id:'je1', name:'제주 한라 장례식장', group:'강원·제주', city:'제주 제주시', types:['장례식장','화장','봉안'], price:260000, observe:'가능', pickup:'광역 픽업', hours:'09:00–21:00', note:'공항 인접 · 여행 중 긴급 접수'}
+  ];
+
+  function byId(id){
+    for(var i = 0; i < PLACES.length; i++){ if(PLACES[i].id === id) return PLACES[i]; }
+    return null;
+  }
+
+  /* ── 탭 ─────────────────────────────────────── */
+  function setTab(name){
+    $$('.tab').forEach(function(b){
+      b.setAttribute('aria-selected', b.getAttribute('data-tab') === name ? 'true' : 'false');
+    });
+    $$('.panel').forEach(function(p){ p.classList.toggle('on', p.id === 'panel-' + name); });
+    var tabs = $('.tabs');
+    if(tabs){
+      var y = tabs.getBoundingClientRect().top + window.pageYOffset;
+      if(window.pageYOffset > y) window.scrollTo(0, y);
+    }
+  }
+  $$('.tab').forEach(function(b){
+    b.addEventListener('click', function(){ setTab(b.getAttribute('data-tab')); });
+  });
+
+  /* ── 필터 & 목록 ────────────────────────────── */
+  var state = { region:'전체', type:'전체', q:'', sort:'reco', compare:[] };
+
+  function chipsHTML(list, current, attr, idPrefix){
+    return list.map(function(v){
+      return '<button type="button" class="chip' + (v === current ? ' on' : '') + '" data-' + attr + '="' + esc(v) + '" id="' + idPrefix + v + '">' + esc(v) + '</button>';
+    }).join('');
+  }
+
+  function currentList(){
+    var q = state.q.toLowerCase();
+    var out = PLACES.filter(function(p){
+      if(state.region !== '전체' && p.group !== state.region) return false;
+      if(state.type !== '전체' && p.types.indexOf(state.type) < 0) return false;
+      if(q){
+        var hay = (p.name + ' ' + p.city + ' ' + p.types.join(' ') + ' ' + p.note).toLowerCase();
+        if(hay.indexOf(q) < 0) return false;
+      }
+      return true;
+    });
+    if(state.sort === 'price') out = out.slice().sort(function(a, b){ return a.price - b.price; });
+    else if(state.sort === 'name') out = out.slice().sort(function(a, b){ return a.name.localeCompare(b.name, 'ko'); });
+    return out;
+  }
+
+  function cardHTML(p){
+    var inComp = state.compare.indexOf(p.id) >= 0;
+    var tags = p.types.map(function(t){ return '<span class="tag">' + esc(t) + '</span>'; }).join('');
+    return '<article class="place" data-id="' + p.id + '">' +
+      '<span class="seal" title="샘플 데이터 · 허가번호 확인 전"><b>샘플</b>데이터</span>' +
+      '<h3 class="place-name">' + esc(p.name) + '</h3>' +
+      '<p class="place-loc">' + esc(p.city) + ' · ' + esc(p.group) + '</p>' +
+      '<div class="tagrow">' + tags + '</div>' +
+      '<div class="perm"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>인허가 확인 전 · 허가번호 미연동</div>' +
+      '<div class="price"><span class="price-l">기본 화장 · 5kg 참고가<br><span class="price-sub">부가세 별도 기준</span></span>' +
+        '<b class="mono">' + num(p.price) + '<span class="won">원</span></b></div>' +
+      '<dl class="facts">' +
+        '<div><dt>참관</dt><dd>' + esc(p.observe) + '</dd></div>' +
+        '<div><dt>픽업</dt><dd>' + esc(p.pickup) + '</dd></div>' +
+        '<div><dt>운영</dt><dd>' + esc(p.hours) + '</dd></div>' +
+      '</dl>' +
+      '<p class="place-note">' + esc(p.note) + '</p>' +
+      '<div class="place-actions">' +
+        '<button type="button" class="btn btn-primary" data-act="reserve">예약·상담 신청</button>' +
+        '<button type="button" class="btn btn-ghost' + (inComp ? ' on' : '') + '" data-act="compare" aria-pressed="' + (inComp ? 'true' : 'false') + '">' + (inComp ? '비교 담김' : '비교') + '</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function renderPlaces(){
+    var list = currentList();
+    var grid = el('grid');
+    el('count').innerHTML = list.length + '곳 <span>· 샘플</span>';
+    if(!list.length){
+      grid.innerHTML = '<div class="empty" style="grid-column:1/-1"><b>조건에 맞는 곳이 없어요</b>지역을 넓히거나 검색어를 지워보세요. 목록에 없는 업체도 상담 신청은 가능합니다.</div>';
+      return;
+    }
+    grid.innerHTML = list.map(cardHTML).join('');
+  }
+
+  function renderFilters(){
+    el('regionChips').innerHTML = chipsHTML(REGIONS, state.region, 'region', 'rg-');
+    el('typeChips').innerHTML = chipsHTML(TYPES, state.type, 'type', 'tp-');
+  }
+
+  el('regionChips').addEventListener('click', function(e){
+    var b = closestEl(e.target, '[data-region]');
+    if(!b) return;
+    state.region = b.getAttribute('data-region');
+    renderFilters(); renderPlaces();
+  });
+  el('typeChips').addEventListener('click', function(e){
+    var b = closestEl(e.target, '[data-type]');
+    if(!b) return;
+    state.type = b.getAttribute('data-type');
+    renderFilters(); renderPlaces();
+  });
+  el('q').addEventListener('input', function(){
+    state.q = el('q').value.trim();
+    renderPlaces();
+  });
+  el('sort').addEventListener('change', function(){
+    state.sort = el('sort').value;
+    renderPlaces();
+  });
+
+  el('grid').addEventListener('click', function(e){
+    var btn = closestEl(e.target, '[data-act]');
+    if(!btn) return;
+    var card = closestEl(btn, '[data-id]');
+    if(!card) return;
+    var id = card.getAttribute('data-id');
+    if(btn.getAttribute('data-act') === 'reserve'){ reserveFor(id); }
+    else { toggleCompare(id); }
+  });
+
+  function reserveFor(id){
+    var p = byId(id);
+    setTab('apply');
+    showForm('owner');
+    if(p){
+      el('oPlace').value = id;
+      el('oRegion').value = p.group;
+      el('oPlaceManualWrap').hidden = true;
+    }
+    el('panel-apply').scrollIntoView({ behavior:'smooth', block:'start' });
+    toast(p ? (p.name + ' 상담 신청서를 열었어요.') : '상담 신청서를 열었어요.');
+  }
+
+  /* ── 비교 ───────────────────────────────────── */
+  function renderTray(){
+    var tray = el('tray');
+    if(!state.compare.length){ tray.hidden = true; return; }
+    tray.hidden = false;
+    var html = state.compare.map(function(id){
+      var p = byId(id);
+      if(!p) return '';
+      return '<button type="button" class="tray-chip" data-remove="' + id + '">' + esc(p.name) + ' <span aria-hidden="true">×</span></button>';
+    }).join('');
+    el('trayList').innerHTML = html;
+    el('trayGo').textContent = '비교하기 (' + state.compare.length + ')';
+  }
+
+  function toggleCompare(id){
+    var i = state.compare.indexOf(id);
+    if(i >= 0){ state.compare.splice(i, 1); }
+    else {
+      if(state.compare.length >= 3){ toast('비교는 3곳까지 담을 수 있어요.'); return; }
+      state.compare.push(id);
+    }
+    try { window.sessionStorage.setItem('ms.compare.v1', JSON.stringify(state.compare)); } catch(e){}
+    renderPlaces(); renderTray();
+  }
+
+  el('trayList').addEventListener('click', function(e){
+    var b = closestEl(e.target, '[data-remove]');
+    if(!b) return;
+    toggleCompare(b.getAttribute('data-remove'));
+  });
+
+  function openCompare(){
+    var ps = state.compare.map(byId).filter(Boolean);
+    if(ps.length < 2){ toast('두 곳 이상 담으면 나란히 비교할 수 있어요.'); return; }
+    var rows = [
+      ['지역', function(p){ return p.city; }],
+      ['시설', function(p){ return p.types.join(' · '); }],
+      ['기본 화장 (5kg)', function(p){ return num(p.price) + '원'; }],
+      ['참관', function(p){ return p.observe; }],
+      ['픽업', function(p){ return p.pickup; }],
+      ['운영 시간', function(p){ return p.hours; }],
+      ['인허가', function(){ return '확인 전 (샘플)'; }]
+    ];
+    var head = '<thead><tr><th>항목</th>' + ps.map(function(p){ return '<th>' + esc(p.name) + '</th>'; }).join('') + '</tr></thead>';
+    var body = '<tbody>' + rows.map(function(r){
+      return '<tr><th>' + esc(r[0]) + '</th>' + ps.map(function(p){ return '<td>' + esc(r[1](p)) + '</td>'; }).join('') + '</tr>';
+    }).join('') + '</tbody>';
+    openModal('장례식장 비교', '<div class="tablewrap"><table class="cmp">' + head + body + '</table></div>' +
+      '<p class="small muted" style="margin-top:10px">표시 금액은 참고 예상가입니다. 부가세 별도 여부와 체중 초과 요금은 상담 때 확인하세요.</p>');
+  }
+  el('trayGo').addEventListener('click', openCompare);
+
+  /* ── 견적 계산기 ────────────────────────────── */
+  var WEIGHTS = {
+    s:{ label:'5kg 미만', hint:'소형견 · 고양이', base:220000 },
+    m:{ label:'5~10kg', hint:'중형견', base:270000 },
+    l:{ label:'10~20kg', hint:'대형견', base:330000 },
+    xl:{ label:'20kg 이상', hint:'초대형견', base:420000 }
+  };
+  var CLOTHES = [ {v:0, l:'선택 안 함'}, {v:90000, l:'보급형 수의 (+90,000)'}, {v:150000, l:'고급형 수의 (+150,000)'} ];
+  var URNS = [ {v:0, l:'기본 유골함 (포함)'}, {v:110000, l:'기능성 유골함 (+110,000)'}, {v:220000, l:'고급 유골함·수목함 (+220,000)'} ];
+  var PICKUPS = [ {v:0, l:'직접 방문 (추가 없음)'}, {v:50000, l:'시내 픽업 (+50,000)'}, {v:90000, l:'광역 픽업 (+90,000)'} ];
+  var EMBALM = 60000, STONE = 130000;
+
+  var CALC = { weight:'s', embalm:false, clothes:0, urn:0, stone:false, pickup:0, vat:false };
+
+  function fillSelect(id, list){
+    el(id).innerHTML = list.map(function(o){ return '<option value="' + o.v + '">' + esc(o.l) + '</option>'; }).join('');
+  }
+
+  function calcData(){
+    var w = WEIGHTS[CALC.weight];
+    var rows = [{ l:'기본 화장 (개별·참관) · ' + w.label, a:w.base }];
+    if(CALC.embalm) rows.push({ l:'염습', a:EMBALM });
+    if(CALC.clothes) rows.push({ l:(CALC.clothes === 90000 ? '보급형 수의' : '고급형 수의'), a:CALC.clothes });
+    if(CALC.urn) rows.push({ l:(CALC.urn === 110000 ? '기능성 유골함' : '고급 유골함·수목함'), a:CALC.urn });
+    if(CALC.stone) rows.push({ l:'메모리얼 스톤', a:STONE });
+    if(CALC.pickup) rows.push({ l:(CALC.pickup === 50000 ? '시내 픽업' : '광역 픽업'), a:CALC.pickup });
+    var subtotal = rows.reduce(function(s, r){ return s + r.a; }, 0);
+    var vat = CALC.vat ? Math.round(subtotal * 0.1) : 0;
+    return { rows:rows, subtotal:subtotal, vat:vat, total:subtotal + vat, w:w };
+  }
+
+  function renderCalc(){
+    var d = calcData();
+    el('calcTotal').textContent = num(d.total);
+    var html = d.rows.map(function(r){
+      return '<div class="sum-row"><span>' + esc(r.l) + '</span><span>' + num(r.a) + '원</span></div>';
+    }).join('');
+    html += '<div class="sum-row is-mute"><span>' + (CALC.vat ? '소계' : '합계 (부가세 별도)') + '</span><span>' + num(d.subtotal) + '원</span></div>';
+    if(CALC.vat){
+      html += '<div class="sum-row is-vat"><span>부가세 10%</span><span>+' + num(d.vat) + '원</span></div>';
+    }
+    el('calcRows').innerHTML = html;
+    el('calcToApply').setAttribute('data-total', String(d.total));
+  }
+
+  function renderWeightButtons(){
+    el('wtBox').innerHTML = Object.keys(WEIGHTS).map(function(k){
+      var w = WEIGHTS[k];
+      return '<button type="button" class="' + (CALC.weight === k ? 'on' : '') + '" data-weight="' + k + '">' +
+        '<b>' + esc(w.label) + '</b><span>' + esc(w.hint) + ' · ' + num(w.base) + '원</span></button>';
+    }).join('');
+  }
+
+  function syncSwitches(){
+    [['swEmbalm','embalm'], ['swStone','stone'], ['swVat','vat']].forEach(function(pair){
+      var node = el(pair[0]);
+      var on = !!CALC[pair[1]];
+      node.classList.toggle('on', on);
+      node.setAttribute('aria-checked', on ? 'true' : 'false');
+    });
+  }
+
+  function initCalc(){
+    fillSelect('selClothes', CLOTHES);
+    fillSelect('selUrn', URNS);
+    fillSelect('selPickup', PICKUPS);
+    renderWeightButtons();
+    syncSwitches();
+    renderCalc();
+  }
+
+  el('wtBox').addEventListener('click', function(e){
+    var b = closestEl(e.target, '[data-weight]');
+    if(!b) return;
+    CALC.weight = b.getAttribute('data-weight');
+    renderWeightButtons(); renderCalc();
+  });
+  el('swEmbalm').addEventListener('click', function(){ CALC.embalm = !CALC.embalm; syncSwitches(); renderCalc(); });
+  el('swStone').addEventListener('click', function(){ CALC.stone = !CALC.stone; syncSwitches(); renderCalc(); });
+  el('swVat').addEventListener('click', function(){ CALC.vat = !CALC.vat; syncSwitches(); renderCalc(); });
+  el('selClothes').addEventListener('change', function(){ CALC.clothes = Number(el('selClothes').value) || 0; renderCalc(); });
+  el('selUrn').addEventListener('change', function(){ CALC.urn = Number(el('selUrn').value) || 0; renderCalc(); });
+  el('selPickup').addEventListener('change', function(){ CALC.pickup = Number(el('selPickup').value) || 0; renderCalc(); });
+
+  el('calcToApply').addEventListener('click', function(){
+    var d = calcData();
+    var lines = ['[견적 계산기에서 만든 예상 견적]', '체중: ' + d.w.label]
+      .concat(d.rows.slice(1).map(function(r){ return r.l + ' ' + num(r.a) + '원'; }))
+      .concat(['예상 합계: ' + num(d.total) + '원' + (CALC.vat ? ' (부가세 포함)' : ' (부가세 별도)')]);
+    var note = el('oNote');
+    note.value = (note.value ? note.value + '\n\n' : '') + lines.join('\n');
+    setTab('apply');
+    showForm('owner');
+    toast('견적을 요청사항에 담았어요. 나머지 항목을 채워주세요.');
+  });
+
+  /* ── 체크리스트 ─────────────────────────────── */
+  var CHECK = [
+    { phase:'임종 직후, 집에서', items:[
+      { id:'c01', t:'눈을 감겨주고 몸을 바르게 눕히기', d:'몸이 굳기 전(보통 2~4시간)에 다리를 펴고 머리를 수건으로 받쳐 주세요. 턱을 가볍게 묶어주면 편안한 표정으로 남습니다.' },
+      { id:'c02', t:'체온이 내려가도록 곁에 두기', d:'아이스팩을 수건에 싸서 배와 겨드랑이 쪽에 두고 직사광선과 난방을 피하세요. 더운 계절에는 6~12시간 안에 이동하는 편이 좋습니다.' },
+      { id:'c03', t:'담요·방수 시트·이동장 준비', d:'이동할 때 체액이 흐를 수 있어 방수 시트나 비닐을 한 겹 깔아 주세요. 아이가 쓰던 담요로 감싸주면 이동이 덜 무섭습니다.' },
+      { id:'c04', t:'함께 살던 반려동물에게 이별의 시간 주기', d:'떠난 아이의 냄새를 확인할 수 있게 잠시 곁에 두면, 남은 아이가 상실을 받아들이는 데 도움이 됩니다.' }
+    ]},
+    { phase:'장례 방법과 업체', items:[
+      { id:'c05', t:'동물장묘업 허가 여부 확인', d:'동물장묘업은 동물보호법 제69조에 따라 시·군·구청의 허가를 받아야 합니다. 상담 전에 허가번호와 허가증을 확인하고 무허가 업체는 피하세요.' },
+      { id:'c06', t:'무단 매장·투기는 절대 금지', d:'동물 사체는 폐기물관리법이 정한 방법으로 처리해야 합니다. 야산·공원·하천에 묻는 것은 위법이며 과태료 대상입니다.' },
+      { id:'c07', t:'개별 화장인지, 공동 화장인지 확인', d:'공동 화장은 여러 아이를 함께 화장해 유골을 받지 못합니다. 단독(개별) 화장과 보호자 참관 가능 여부를 예약 전에 확인하세요.' },
+      { id:'c08', t:'추가 비용 항목을 서면으로 확인', d:'부가세 별도 여부, 체중 초과 1kg당 추가금, 픽업 거리 요금, 유골함·수의 별도 여부를 견적서로 받아두세요.' },
+      { id:'c09', t:'장례확인서(장례증명서) 받기', d:'허가 업체는 장례를 마치면 확인서를 발급합니다. 동물등록 말소 신고와 보험 청구에 쓰이니 꼭 챙기세요.' }
+    ]},
+    { phase:'행정 처리', items:[
+      { id:'c10', t:'동물등록 말소(사망) 신고 — 30일 이내', d:'떠난 날부터 30일 안에 국가동물보호정보시스템에서 ‘사망’으로 변경신고하거나 정부24·시·군·구청에 신고하세요. 동물등록증과 폐사 증명서류가 필요합니다. 동물등록을 한 개가 대상이며, 고양이는 지자체에 따라 해당되지 않습니다.', link:'<a class="chk-link" href="https://www.animal.go.kr" target="_blank" rel="noopener">국가동물보호정보시스템 열기</a>' },
+      { id:'c11', t:'신고 기한을 넘기지 않기', d:'기한을 넘기면 과태료(1차 10만 원)가 부과될 수 있습니다. 온라인 신고는 5분이면 끝납니다.' },
+      { id:'c12', t:'유골 보관 방법 정하기', d:'봉안당 안치, 수목장, 자택 보관 중 무엇으로 할지 정하고 보관 기간과 비용을 확인하세요.' },
+      { id:'c13', t:'반려동물 보험 청구 (가입한 경우)', d:'장례확인서와 진료 기록을 보험사에 내면 장례비 특약을 받을 수 있는 경우가 있습니다. 가입 내역을 확인하세요.' }
+    ]},
+    { phase:'남은 마음', items:[
+      { id:'c14', t:'펫로스 상담 연결', d:'지자체 동물보호 담당 부서나 반려동물 상실 상담 기관에 문의하면 도움을 받을 수 있습니다. 혼자 견디지 않아도 됩니다.' },
+      { id:'c15', t:'추모 기록 남기기', d:'사진과 짧은 글, 발도장을 남겨 두세요. 슬픔이 오래가는 것은 자연스러운 일입니다.' }
+    ]}
+  ];
+
+  var CHK_TOTAL = CHECK.reduce(function(s, g){ return s + g.items.length; }, 0);
+
+  function chkItemHTML(it){
+    var on = LS.get(K_CHK + it.id) === '1';
+    return '<div class="chk-item' + (on ? ' on' : '') + '" role="checkbox" tabindex="0" aria-checked="' + (on ? 'true' : 'false') + '" data-chk="' + it.id + '">' +
+      '<span class="chk-box" aria-hidden="true"></span>' +
+      '<span class="chk-body"><span class="chk-t">' + esc(it.t) + '</span>' +
+      '<span class="chk-d">' + esc(it.d) + '</span>' + (it.link || '') + '</span>' +
+    '</div>';
+  }
+
+  function renderCheck(){
+    el('chkList').innerHTML = CHECK.map(function(g, gi){
+      return '<div class="chk-group"><h3 class="chk-gtitle"><span class="chk-gnum">' + (gi + 1) + '</span>' + esc(g.phase) + '</h3>' +
+        g.items.map(chkItemHTML).join('') + '</div>';
+    }).join('');
+    updateProgress();
+  }
+
+  function updateProgress(){
+    var done = 0;
+    CHECK.forEach(function(g){ g.items.forEach(function(it){ if(LS.get(K_CHK + it.id) === '1') done++; }); });
+    var pct = Math.round(done / CHK_TOTAL * 100);
+    var bar = el('ringBar');
+    var c = 2 * Math.PI * 27;
+    if(bar) bar.setAttribute('stroke-dashoffset', String(c * (1 - done / CHK_TOTAL)));
+    el('chkTitle').textContent = '준비도 ' + pct + '%';
+    el('chkSub').textContent = done === CHK_TOTAL ? '모든 항목을 확인했어요. 잘 해내셨어요.' : (CHK_TOTAL - done) + '개 항목이 남았어요. 급하지 않아도 됩니다.';
+  }
+
+  function toggleChk(node){
+    var id = node.getAttribute('data-chk');
+    var on = node.classList.contains('on');
+    if(on){ LS.del(K_CHK + id); } else { LS.set(K_CHK + id, '1'); }
+    node.classList.toggle('on', !on);
+    node.setAttribute('aria-checked', on ? 'false' : 'true');
+    updateProgress();
+  }
+
+  el('chkList').addEventListener('click', function(e){
+    if(closestEl(e.target, 'a')) return;
+    var node = closestEl(e.target, '[data-chk]');
+    if(node) toggleChk(node);
+  });
+  el('chkList').addEventListener('keydown', function(e){
+    if(e.key !== ' ' && e.key !== 'Enter') return;
+    var node = closestEl(e.target, '[data-chk]');
+    if(node){ e.preventDefault(); toggleChk(node); }
+  });
+
+  el('chkReset').addEventListener('click', function(){
+    openModal('체크 기록 지우기', '<p class="legal-body">이 기기에 저장된 체크 표시를 모두 지웁니다. 되돌릴 수 없습니다.</p>' +
+      '<div class="modal-actions"><button class="btn btn-primary" type="button" id="chkResetOk">모두 지우기</button>' +
+      '<button class="btn btn-ghost" type="button" data-close="1">취소</button></div>');
+    el('chkResetOk').addEventListener('click', function(){
+      CHECK.forEach(function(g){ g.items.forEach(function(it){ LS.del(K_CHK + it.id); }); });
+      closeModal(); renderCheck(); toast('체크 기록을 지웠어요.');
+    });
+  });
+
+  /* ── 신청 폼 ────────────────────────────────── */
+  var FAC_OPTIONS = ['장례식장','화장','봉안','수목장','픽업','보호자 참관'];
+
+  function showForm(which){
+    $$('.seg button').forEach(function(b){
+      var on = b.getAttribute('data-form') === which;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    el('fOwner').hidden = which !== 'owner';
+    el('fPartner').hidden = which !== 'partner';
+  }
+  $$('.seg button').forEach(function(b){
+    b.addEventListener('click', function(){ showForm(b.getAttribute('data-form')); });
+  });
+
+  function initForms(){
+    var opts = PLACES.map(function(p){ return '<option value="' + p.id + '">' + esc(p.name) + ' · ' + esc(p.city) + '</option>'; }).join('');
+    el('oPlace').innerHTML = '<option value="">선택해 주세요</option>' + opts + '<option value="__manual">직접 입력 (목록에 없는 업체)</option>';
+    el('oRegion').innerHTML = REGIONS.filter(function(r){ return r !== '전체'; }).map(function(r){ return '<option value="' + esc(r) + '">' + esc(r) + '</option>'; }).join('');
+    el('pRegion').innerHTML = el('oRegion').innerHTML;
+    el('pFacWrap').innerHTML = FAC_OPTIONS.map(function(f, i){
+      return '<button type="button" class="chip" data-fac="' + esc(f) + '" aria-pressed="false">' + esc(f) + '</button>';
+    }).join('');
+  }
+
+  el('oPlace').addEventListener('change', function(){
+    var v = el('oPlace').value;
+    var manual = v === '__manual';
+    el('oPlaceManualWrap').hidden = !manual;
+    if(!manual && v){
+      var p = byId(v);
+      if(p) el('oRegion').value = p.group;
+    }
+  });
+
+  el('pFacWrap').addEventListener('click', function(e){
+    var b = closestEl(e.target, '[data-fac]');
+    if(!b) return;
+    var on = b.getAttribute('aria-pressed') === 'true';
+    b.setAttribute('aria-pressed', on ? 'false' : 'true');
+    b.classList.toggle('on', !on);
+  });
+
+  function clearBad(root){
+    $$('.bad', root).forEach(function(n){ n.classList.remove('bad'); });
+  }
+  document.addEventListener('input', function(e){
+    if(e.target && e.target.classList && e.target.classList.contains('bad')) e.target.classList.remove('bad');
+  });
+
+  function need(pairs){
+    for(var i = 0; i < pairs.length; i++){
+      var node = el(pairs[i][0]);
+      if(!node) continue;
+      if(!String(node.value || '').trim()){
+        node.classList.add('bad');
+        if(node.focus) node.focus();
+        toast(pairs[i][1] + '을(를) 입력해 주세요.');
+        return false;
+      }
+    }
+    return true;
+  }
+  function phoneOk(v){ return /^0\d{1,2}-?\d{3,4}-?\d{4}$/.test(String(v).replace(/\s/g, '')); }
+
+  function selectedFacilities(){
+    return $$('#pFacWrap [data-fac]').filter(function(b){ return b.getAttribute('aria-pressed') === 'true'; })
+      .map(function(b){ return b.getAttribute('data-fac'); });
+  }
+
+  function ownerText(r){
+    var d = r.data;
+    return [
+      '[반려동물 장례 상담·예약 신청]',
+      '희망 장례식장: ' + d.place,
+      '지역: ' + d.region,
+      '반려동물 이름: ' + d.petName,
+      '체중: ' + d.weight,
+      '희망 일시: ' + d.date + (d.time ? ' ' + d.time : ''),
+      '보호자 연락처: ' + d.phone,
+      '요청사항: ' + (d.note || '없음'),
+      '',
+      '개인정보 수집·이용 및 제휴 업체 제3자 제공: 동의함',
+      '접수: ' + fmtTime(r.createdAt),
+      '— 마지막 산책'
+    ].join('\n');
+  }
+
+  function partnerText(r){
+    var d = r.data;
+    return [
+      '[동물장묘업 입점 신청]',
+      '상호명: ' + d.name,
+      '동물장묘업 허가번호: ' + d.permit,
+      '지역: ' + d.region,
+      '주소: ' + d.addr,
+      '담당자: ' + d.manager + ' / ' + d.phone,
+      '기본 화장비(5kg): ' + num(d.price) + '원',
+      '제공 시설: ' + (d.facilities.length ? d.facilities.join(', ') : '미기재'),
+      '',
+      '허가번호 사실 확인 및 허가증 제출 가능: 확인함',
+      '개인정보 수집·이용: 동의함',
+      '접수: ' + fmtTime(r.createdAt),
+      '— 마지막 산책'
+    ].join('\n');
+  }
+
+  function saveRequest(rec){
+    LS.set(K_REQ + rec.id, JSON.stringify(rec));
+  }
+  function requestList(){
+    return LS.keys(K_REQ).map(function(k){ return LS.json(k); })
+      .filter(function(r){ return r && r.id; })
+      .sort(function(a, b){ return String(b.createdAt).localeCompare(String(a.createdAt)); });
+  }
+
+  function renderRequests(){
+    var list = requestList();
+    if(!list.length){
+      el('reqs').innerHTML = '<p class="empty">아직 접수 내역이 없어요.<br>위에서 신청서를 작성하면 여기에 쌓입니다.</p>';
+      return;
+    }
+    el('reqs').innerHTML = list.map(function(r){
+      var isOwner = r.type === 'owner';
+      return '<article class="req" data-req="' + r.id + '">' +
+        '<div class="req-head"><span class="req-badge ' + (isOwner ? '' : 'partner') + '">' + (isOwner ? '보호자' : '업체') + '</span>' +
+        '<b>' + esc(r.title) + '</b><span class="req-time">' + esc(fmtTime(r.createdAt)) + '</span></div>' +
+        '<p class="req-meta">' + esc(r.summary) + '</p>' +
+        '<div class="req-actions">' +
+          '<button class="btn btn-ghost sm" type="button" data-rq="copy">복사</button>' +
+          '<button class="btn btn-ghost sm" type="button" data-rq="view">보기</button>' +
+          '<button class="btn btn-ghost sm danger" type="button" data-rq="del">삭제</button>' +
+        '</div></article>';
+    }).join('');
+  }
+
+  function findRequest(id){
+    var list = requestList();
+    for(var i = 0; i < list.length; i++){ if(list[i].id === id) return list[i]; }
+    return null;
+  }
+
+  el('reqs').addEventListener('click', function(e){
+    var b = closestEl(e.target, '[data-rq]');
+    if(!b) return;
+    var card = closestEl(b, '[data-req]');
+    if(!card) return;
+    var id = card.getAttribute('data-req');
+    var r = findRequest(id);
+    if(!r) return;
+    var act = b.getAttribute('data-rq');
+    var text = r.type === 'owner' ? ownerText(r) : partnerText(r);
+
+    if(act === 'copy'){ copyText(text, '신청서를 복사했어요. 카톡·문자에 붙여넣으세요.'); }
+    else if(act === 'view'){
+      showCopySheet(text, false);
+    }
+    else if(act === 'del'){
+      openModal('접수 내역 삭제', '<p class="legal-body">' + esc(r.title) + ' 접수 내역을 지울까요? 되돌릴 수 없습니다.</p>' +
+        '<div class="modal-actions"><button class="btn btn-primary" type="button" id="delOk">삭제</button>' +
+        '<button class="btn btn-ghost" type="button" data-close="1">취소</button></div>');
+      el('delOk').addEventListener('click', function(){
+        LS.del(K_REQ + r.id);
+        closeModal(); renderRequests(); toast('삭제했어요.');
+      });
+    }
+  });
+
+  /* ── 실제 서버로 보내는 예시 (참고) ────────────────────────
+     지금 아래 sendRemote() 가 이 방식 그대로 전송합니다.
+     Formspree 의 경우:
+       fetch('https://formspree.io/f/abcdwxyz', {
+         method: 'POST',
+         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+         body: JSON.stringify({ kind:'owner', title:'콩이 · ○○추모원', memo:'신청서 전문' })
+       }).then(function(res){ return res.ok; });
+
+     구글 Apps Script(시트 저장) 의 경우 — CORS 를 피하려고 text/plain 으로 보냅니다:
+       fetch('https://script.google.com/macros/s/AKfy.../exec', {
+         method: 'POST',
+         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+         body: JSON.stringify({ kind:'partner', title:'○○추모원', record:{...} })
+       }).then(function(res){ return res.ok; });
+
+     보낸 뒤에는 반드시 성공 여부를 확인하고, 실패하면 이 기기에 남은
+     내역을 '복사'해서 직접 전달하는 길을 안내해야 합니다. */
+  function sendRemote(rec, text){
+    if(!CONFIG.submitUrl) return Promise.resolve(false);
+    var body = JSON.stringify({ kind:rec.type, title:rec.title, memo:text, record:rec });
+    return fetch(CONFIG.submitUrl, {
+      method:'POST',
+      headers:{ 'Content-Type':'text/plain;charset=utf-8', 'Accept':'application/json' },
+      body:body
+    }).then(function(res){ return !!(res && res.ok); }).catch(function(){ return false; });
+  }
+
+  var lastSubmittedId = null;
+
+  el('fOwner').addEventListener('submit', function(e){
+    e.preventDefault();
+    clearBad(el('fOwner'));
+    var placeVal = el('oPlace').value;
+    if(!placeVal){
+      el('oPlace').classList.add('bad');
+      toast('희망 장례식장을 선택해 주세요.');
+      return;
+    }
+    var placeName = placeVal === '__manual' ? '' : (byId(placeVal) ? byId(placeVal).name : '');
+    if(placeVal === '__manual'){
+      if(!need([['oPlaceText','업체명']])) return;
+      placeName = el('oPlaceText').value.trim();
+    }
+    if(!need([['oRegion','지역'], ['oPetName','반려동물 이름'], ['oDate','희망 날짜'], ['oPhone','보호자 연락처']])) return;
+    if(!phoneOk(el('oPhone').value)){
+      el('oPhone').classList.add('bad'); el('oPhone').focus();
+      toast('연락처 형식을 확인해 주세요. 예: 010-1234-5678');
+      return;
+    }
+    if(!el('oConsent').checked){
+      el('oConsentBox').classList.add('bad');
+      toast('개인정보 수집·제3자 제공에 동의해야 접수됩니다.');
+      return;
+    }
+    el('oConsentBox').classList.remove('bad');
+
+    var rec = {
+      id: uid(), type:'owner', createdAt: new Date().toISOString(), sent:false,
+      title: el('oPetName').value.trim() + ' · ' + placeName,
+      summary: [el('oRegion').value, el('oWeight').value, el('oDate').value + (el('oTime').value ? ' ' + el('oTime').value : ''), el('oPhone').value].join(' · '),
+      data: {
+        place: placeName, region: el('oRegion').value, petName: el('oPetName').value.trim(),
+        weight: el('oWeight').value, date: el('oDate').value, time: el('oTime').value,
+        phone: el('oPhone').value.trim(), note: el('oNote').value.trim(),
+        consent: true
+      }
+    };
+
+    saveRequest(rec);
+    sendRemote(rec, ownerText(rec)).then(function(ok){
+      if(ok){ rec.sent = true; saveRequest(rec); renderRequests(); }
+    });
+    renderRequests();
+    el('fOwner').reset();
+    el('oPlaceManualWrap').hidden = true;
+    el('oConsent').checked = false;
+    lastSubmittedId = rec.id;
+    toast('접수했어요. 아래 접수 내역에서 복사해 전달하세요.');
+    var target = $('[data-req="' + rec.id + '"]');
+    if(target && target.scrollIntoView) target.scrollIntoView({ behavior:'smooth', block:'center' });
+  });
+
+  el('fPartner').addEventListener('submit', function(e){
+    e.preventDefault();
+    clearBad(el('fPartner'));
+    if(!need([['pName','상호명'], ['pPermit','동물장묘업 허가번호'], ['pAddr','주소'], ['pManager','담당자 성함'], ['pPhone','담당자 연락처'], ['pPrice','기본 화장비']])) return;
+    if(String(el('pPermit').value).replace(/\D/g, '').length < 4){
+      el('pPermit').classList.add('bad'); el('pPermit').focus();
+      toast('허가번호를 허가증과 같게 입력해 주세요.');
+      return;
+    }
+    if(!phoneOk(el('pPhone').value)){
+      el('pPhone').classList.add('bad'); el('pPhone').focus();
+      toast('연락처 형식을 확인해 주세요. 예: 010-1234-5678');
+      return;
+    }
+    if(!el('pTruth').checked || !el('pConsent').checked){
+      el('pConsentBox').classList.add('bad');
+      toast('허가 확인과 개인정보 동의를 모두 체크해 주세요.');
+      return;
+    }
+    el('pConsentBox').classList.remove('bad');
+
+    var fac = selectedFacilities();
+    var rec = {
+      id: uid(), type:'partner', createdAt: new Date().toISOString(), sent:false,
+      title: el('pName').value.trim(),
+      summary: [el('pRegion').value, '허가 ' + el('pPermit').value.trim(), '기본 ' + num(Number(el('pPrice').value)) + '원'].join(' · '),
+      data: {
+        name: el('pName').value.trim(), permit: el('pPermit').value.trim(), region: el('pRegion').value,
+        addr: el('pAddr').value.trim(), manager: el('pManager').value.trim(), phone: el('pPhone').value.trim(),
+        price: Number(el('pPrice').value) || 0, facilities: fac, truth: true, consent: true
+      }
+    };
+    saveRequest(rec);
+    sendRemote(rec, partnerText(rec)).then(function(ok){
+      if(ok){ rec.sent = true; saveRequest(rec); renderRequests(); }
+    });
+    renderRequests();
+    el('fPartner').reset();
+    el('pTruth').checked = false;
+    el('pConsent').checked = false;
+    $$('#pFacWrap [data-fac]').forEach(function(b){ b.setAttribute('aria-pressed', 'false'); b.classList.remove('on'); });
+    lastSubmittedId = rec.id;
+    toast('입점 신청을 접수했어요. 허가 확인 후 연락드립니다.');
+    var target = $('[data-req="' + rec.id + '"]');
+    if(target && target.scrollIntoView) target.scrollIntoView({ behavior:'smooth', block:'center' });
+  });
+
+  /* ── 공공데이터 연동 (선택) ──────────────────── */
+  function digItems(j){
+    function arr(o){
+      if(!o) return null;
+      if(Object.prototype.toString.call(o) === '[object Array]') return o;
+      if(o.items){ var r = arr(o.items); if(r) return r; }
+      if(o.item) return Object.prototype.toString.call(o.item) === '[object Array]' ? o.item : [o.item];
+      return null;
+    }
+    var cands = [
+      j && j.response && j.response.body,
+      j && j.body,
+      j && j.items,
+      j && j.data,
+      j && j.response,
+      j
+    ];
+    for(var i = 0; i < cands.length; i++){
+      var a = arr(cands[i]);
+      if(a && a.length) return a;
+    }
+    if(j && typeof j === 'object') return [j];
+    return [];
+  }
+
+  function pick(obj, names){
+    for(var i = 0; i < names.length; i++){
+      if(obj && obj[names[i]] !== undefined && obj[names[i]] !== null && String(obj[names[i]]).trim() !== '') return String(obj[names[i]]).trim();
+    }
+    return '';
+  }
+
+  /* 응답 항목 이름이 다르면 이 후보 목록에 실제 항목명을 추가하세요. */
+  function mapPlace(o, i){
+    var name = pick(o, ['bplcNm','cmpNm','entrpsNm','corpNm','fcrtNm','name','사업장명','업체명','시설명']);
+    if(!name) return null;
+    var addr = pick(o, ['rdnmadr','lnmadr','roadAddr','jibunAddr','adres','addr','주소']);
+    var price = Number(pick(o, ['prc','price','basicPrice','crmaPc']).replace(/[^0-9]/g, '')) || 0;
+    return {
+      id: 'api' + i,
+      name: name,
+      group: pick(o, ['ctprvnNm','sido','ctpvNm']) || '전체',
+      city: addr || pick(o, ['lctnNm','adres']) || '',
+      types: ['장례식장'],
+      price: price || 0,
+      observe: '사전 협의',
+      pickup: '업체 문의',
+      hours: '업체 문의',
+      note: '공공데이터 연동 업체 · 허가번호 ' + (pick(o, ['lcnsNo','permitNo','허가번호']) || '확인 필요')
+    };
+  }
+
+  function loadPublicData(){
+    if(!CONFIG.dataApiUrl) return;
+    var url = CONFIG.dataApiUrl + (CONFIG.dataApiUrl.indexOf('?') > -1 ? '&' : '?') +
+      'serviceKey=' + encodeURIComponent(CONFIG.dataApiKey) + '&pageNo=1&numOfRows=300&_type=json';
+    fetch(url).then(function(r){ return r.json(); }).then(function(j){
+      var items = digItems(j);
+      if(!items.length) throw new Error('empty');
+      var mapped = items.map(mapPlace).filter(function(p){ return p && p.name; });
+      if(!mapped.length) throw new Error('nomap');
+      PLACES = mapped;
+      state.compare = [];
+      renderTray(); renderPlaces(); initForms();
+      el('dataMode').innerHTML = '<b>공공데이터 연동 중</b> — 행정안전부 동물장묘업 조회서비스에서 ' + mapped.length + '곳을 불러왔습니다. 금액은 업체 확인 전 참고값입니다.';
+    }).catch(function(){
+      toast('공공데이터 연결에 실패해 샘플 데이터로 보여드려요.');
+    });
+  }
+
+  /* ── 시작 ───────────────────────────────────── */
+  function boot(){
+    var saved = null;
+    try { saved = JSON.parse(window.sessionStorage.getItem('ms.compare.v1') || 'null'); } catch(e){}
+    if(saved && saved.length){ state.compare = saved.filter(function(id){ return !!byId(id); }); }
+    renderFilters();
+    renderPlaces();
+    renderTray();
+    initCalc();
+    renderCheck();
+    initForms();
+    renderRequests();
+    var d = new Date();
+    el('oDate').value = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    loadPublicData();
+  }
+  boot();
+
+  /* 미니앱/외부에서 상태를 읽을 수 있게 최소한만 노출 (선택) */
+  window.__lastwalk = {
+    places: function(){ return PLACES.slice(); },
+    state: state,
+    calc: function(){ return calcData(); }
+  };
+})();
+</script>
+</body>
+</html>
